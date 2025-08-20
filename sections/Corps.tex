@@ -1,0 +1,728 @@
+
+% preciser que nous avons adopter  une convention de couleurs 
+
+
+
+% Comprenons-nous réellement le développement embryonnaire ? En 1994, le célèbre embryologiste Lewis Wolpert se demandait : « L'œuf sera-t-il calculable ? Autrement dit, étant donné une description complète de l'œuf fécondé - la séquence totale d'ADN et la localisation de toutes les protéines et ARN - pourrait-on prédire comment l'embryon se développera ? »~\cite{Wolpert1994}. Cette question soulève l'enjeu fondamental d'identifier les bases théoriques de la complexité biologique, en particulier les processus collaboratifs à différentes échelles qui donnent lieu à des comportements émergents.\\
+
+% La recherche embryologique traditionnelle s'est principalement concentrée sur l'explication des processus de développement moyens, négligeant souvent les variations individuelles au sein des populations naturelles. Cependant, la variation morphologique naturelle est essentielle tant pour le développement que pour l'évolution. Ce projet vise à établir un lien entre les variations de morphologie et les propriétés mécaniques qui sous-tendent la morphogenèse, en intégrant les dynamiques cellulaires 3D et la mécanique des tissus.
+
+% Les embryons d'ascidies présentent un développement hautement reproductible, mais des variations sont détectées au niveau cellulaire.
+% La base de données inclut des reconstructions à résolution cellulaire d'environ 15 embryons d'ascidies. Pour caractériser la variation morphologique naturelle, nous analyserons une gamme de caractéristiques géométriques, telles que les dynamiques morphologiques, topologiques et temporelles des cellules, afin de suivre l'évolution des morphologies embryonnaires. Enfin, dans une seconde partie, nous chercherons à identifier les déterminants mécaniques de cette variation naturelle en inférant les propriétés mécaniques individuelles des cellules à partir des données géométriques~\cite{Liu2023}.\\
+
+% L'objectif est de développer un cadre polyvalent au sein de la plateforme \textit{MorphoNet} pour : 1) extraire diverses propriétés morphologiques afin de caractériser les trajectoires de développement individuelles, et 2) créer une plateforme de simulation mécanique intégrant des modèles biomécaniques de morphogenèse pour analyser les processus à l'origine des variations développementales.
+
+
+
+
+
+
+
+% ...code existant...
+
+
+% Dans ce travail, nous nous appuyons sur des images segmentées issues d’un jeu de données d’embryons d’ascidies. Ces données proviennent de la base \textit{ASTEC V2}, qui rassemble des images 3D+t d’embryons couvrant des stades allant de 64 cellules jusqu’à plus de 700 cellules pour les séquences les plus complètes.
+
+% Ces images 3D sont acquises par l'équipe de Patrick Lemaire (Biologie, CRBM, Montpellier) qui a développé ces dernières années une chaîne d'imagerie par microscope \textit{light-sheet} et de segmentation pour reconstruire systématiquement les embryons et les lignées cellulaires au cours des 9 premières heures de l'embryogenèse des ascidies. %~\cite{Guignard2020}.\\
+% En parallèle, l'équipe ICAR d'Emmanuel Faure (Informatique, LIRMM, Montpellier) a développé une plateforme open-source de visualisation 3D, \textit{MorphoNet}~\cite{Leggio2019}, pour interagir et éditer manuellement des ensembles de données segmentées en 3D+t. (Fig. \ref{fig:morphonet})\\
+
+% Grâce à la plateforme \textit{MorphoNet}~\cite{ref_morphonet}, développé par l’équipe, il est possible de visualiser en 3D les images des embryons d’ascidies et d’interagir avec leurs structures cellulaires. Ce logiciel offre une large gamme de fonctionnalités, telles que l'exploration des structures internes, la coloration des cellules selon divers critères, ainsi que l'analyse et l'extraction de propriétés morphologiques. Dans le cadre de ce travail, MorphoNet a été utilisé pour visualiser les embryons, vérifier visuellement la segmentation et mieux comprendre la géométrie cellulaire à différents stades de développement.
+
+
+
+
+
+
+%%%%%%%% PREMIER PARTIE : ANALYSE MORPHOLOGIQUE %%%%%%%%%
+
+\section{Analyse morphologique des cellules chez l'embryon d'ascidie}
+
+
+% Mieux poser la question de ce que l'on recheche ? OK
+% Question; hypothese; méthode; réponse OK ?
+
+
+L’objectif de ce travail est d’explorer le lien entre la morphologie cellulaire et le type cellulaire au cours du développement embryonnaire des ascidies. Plus précisément, nous cherchons à répondre à la question suivante : \textit{la forme des cellules permet-elle de prédire leur type, ou bien le type cellulaire impose-t-il une morphologie particulière ?} 
+
+L'hypothèse de base est que les descripteurs morphologiques extraits des images segmentées renferment une information discriminante permettant de distinguer les différents types cellulaires au cours de l’embryogenèse.
+
+
+
+
+\subsection{Section sur l'ascidie}
+
+
+%%%%%%%% PARTIE ASCIDIE %%%%%%%%%
+
+Les ascidies, ou tuniciers, sont des organismes marins appartenant au groupe des chordés. Leur embryogenèse est particulièrement intéressante car elle présente un développement hautement reproductible, ce qui en fait un modèle idéal pour étudier les mécanismes de différenciation cellulaire. De plus, les ascidies possèdent un nombre limité de types cellulaires, facilitant ainsi l'analyse morphologique et la classification des cellules.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{images/pokedex1.png}
+    \caption{Aperçu des types cellulaires embryonnaires au stade 112 cellules.
+    \textbf{A} Anterior Dorsal Neural Plate, 
+    \textbf{B} Medio-Lateral Tail Epidermis, 
+    \textbf{C} Posterior Lateral Neural Plate, 
+    \textbf{D} Posterior Dorsal Neural Plate, 
+    \textbf{E} Mesenchyme, 
+    \textbf{F} 1st Lineage Tail Muscle, 
+    \textbf{G} Lateral Tail Epidermis, 
+    \textbf{H} Midline Tail Epidermis, 
+    \textbf{I} Germ Line, 
+    \textbf{J} Trunk Ventral Cell, 
+    \textbf{K} Uncommitted blastomeres, 
+    \textbf{L} Posterior Head Endoderm, 
+    \textbf{M} Anterior Head Endoderm, 
+    \textbf{N} 1st Lineage, Notochord, 
+    \textbf{O} Posterior Ventral Neural Plate, 
+    \textbf{P} Head Epidermis, 
+    \textbf{Q} Anterior Ventral Neural Plate, 
+    \textbf{R} 2nd Lineage, Notochord, 
+    \textbf{S} Trunk Lateral Cell, 
+    \textbf{T} Vue d'ensemble de l'embryon (vue postérieure).}
+\end{figure}
+
+
+% \begin{center}
+% \begin{minipage}{0.9\textwidth} 
+% \begin{multicols}{2}
+% \begin{itemize}[leftmargin=2em,labelsep=0.5em]
+%     \item[\textbf{A}] : Anterior Dorsal Neural Plate
+%     \item[\textbf{B}] : Medio-Lateral Tail Epidermis
+%     \item[\textbf{C}] : Posterior Lateral Neural Plate
+%     \item[\textbf{D}] : Posterior Dorsal Neural Plate
+%     \item[\textbf{E}] : Mesenchyme
+%     \item[\textbf{F}] : 1st Lineage Tail Muscle
+%     \item[\textbf{G}] : Lateral Tail Epidermis
+%     \item[\textbf{H}] : Midline Tail Epidermis
+%     \item[\textbf{I}] : Germ Line
+%     \item[\textbf{J}] : Trunk Ventral Cell
+%     \item[\textbf{K}] : Uncommitted blastomeres
+%     \item[\textbf{L}] : Posterior Head Endoderm
+%     \item[\textbf{M}] : Anterior Head Endoderm
+%     \item[\textbf{N}] : 1st Lineage, Notochord
+%     \item[\textbf{O}] : Posterior Ventral Neural Plate
+%     \item[\textbf{P}] : Head Epidermis
+%     \item[\textbf{Q}] : Anterior Ventral Neural Plate
+%     \item[\textbf{R}] : 2nd Lineage, Notochord
+%     \item[\textbf{S}] : Trunk Lateral Cell
+%     \item[\textbf{T}] : Vue d'ensemble de l'embryon
+% \end{itemize}
+% \end{multicols}
+% \end{minipage}
+% \end{center}
+
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{images/pokedex2.png}
+    \caption{Aperçu des types cellulaires embryonnaires au stade 112 cellules.
+    \textbf{A} Anterior Dorsal Neural Plate, 
+    \textbf{B} Medio-Lateral Tail Epidermis, 
+    \textbf{C} Posterior Lateral Neural Plate, 
+    \textbf{D} Posterior Dorsal Neural Plate, 
+    \textbf{E} Mesenchyme, 
+    \textbf{F} 1st Lineage Tail Muscle, 
+    \textbf{G} Lateral Tail Epidermis, 
+    \textbf{H} Midline Tail Epidermis, 
+    \textbf{I} Germ Line, 
+    \textbf{J} Trunk Ventral Cell, 
+    \textbf{K} Uncommitted blastomeres, 
+    \textbf{L} Posterior Head Endoderm, 
+    \textbf{M} Anterior Head Endoderm, 
+    \textbf{N} 1st Lineage, Notochord, 
+    \textbf{O} Posterior Ventral Neural Plate, 
+    \textbf{P} Head Epidermis, 
+    \textbf{Q} Anterior Ventral Neural Plate, 
+    \textbf{R} 2nd Lineage, Notochord, 
+    \textbf{S} Trunk Lateral Cell, 
+    \textbf{T} Vue d'ensemble de l'embryon (vue antérieure).}
+\end{figure}
+
+\subsection{Développement embryonnaire de l'ascidie et diversité des types cellulaires}
+
+Le développement embryonnaire de l'ascidie, organisme marin modèle, est caractérisé par une remarquable simplicité et une grande reproductibilité. Après la fécondation, l'œuf subit une série de divisions cellulaires rapides et synchrones, aboutissant à des stades successifs bien définis : 2, 4, 8, 16, 32, 64, 76, 112, puis plus de 200 cellules. Chaque division est accompagnée d'une régionalisation progressive de l'embryon, où les cellules acquièrent des identités distinctes selon leur position et leur lignée.
+
+La gastrulation, qui débute autour du stade 112 cellules, marque une étape clé : les cellules s'organisent en trois feuillets embryonnaires (ectoderme, mésoderme, endoderme) et amorcent leur différenciation. Cette phase implique des mouvements morphogénétiques majeurs, tels que l'invagination et la migration cellulaire, qui préfigurent la formation des tissus et organes.
+
+Chez l'ascidie, la carte des types cellulaires est particulièrement bien connue grâce à des études de lignée cellulaire exhaustives. Dès les premiers stades, chaque cellule possède un destin prédéterminé, ce qui permet d'identifier précisément les différents types cellulaires présents à chaque étape du développement. Parmi les principaux types cellulaires embryonnaires, on retrouve :
+\begin{itemize}
+    \item \textbf{Ectoderme} : donne naissance à l'épiderme, au système nerveux et à certaines structures sensorielles.
+    \item \textbf{Mésoderme} : à l'origine des muscles, du mésenchyme et d'autres tissus de soutien.
+    \item \textbf{Endoderme} : forme le tube digestif et les organes internes.
+    \item \textbf{Notochorde} : structure centrale caractéristique des chordés, essentielle pour l'organisation de l'embryon.
+    \item \textbf{Cellules germinales} : précurseurs des gamètes.
+    \item \textbf{Cellules non différenciées} : blastomères en cours de spécialisation.
+\end{itemize}
+
+La combinaison d'une lignée cellulaire invariante et d'une diversité limitée de types cellulaires fait de l'ascidie un modèle idéal pour l'étude des mécanismes de différenciation et de morphogenèse. Cette organisation permet d'établir des correspondances précises entre la morphologie, la position et le destin cellulaire, ce qui est fondamental pour les analyses morphométriques et la classification présentées dans la suite de ce rapport.
+
+
+
+
+\subsection{Acquisition des images par microscope light-sheet et segmentation}
+
+Pour tester cette hypothèse, nous nous appuyons sur un jeu de données d’embryons d’ascidies, qui rassemble des images 3D+t couvrant des stades allant de 64 à plus de 700 cellules. Ces images ont été acquises par l’équipe de Patrick Lemaire (CRBM, Montpellier) à l’aide d’une chaîne d’imagerie par microscope \textit{light-sheet} et d’une méthode de segmentation permettant de reconstruire systématiquement les embryons et les lignées cellulaires au cours des neuf premières heures de l’embryogenèse.\cite{guignard_contact_2020}\\
+
+Le microscope \textit{light-sheet} (ou microscopie à feuillet de lumière) est une technique d’imagerie avancée permettant de visualiser des échantillons biologiques vivants en trois dimensions avec une grande résolution spatiale et temporelle, tout en minimisant la phototoxicité.\cite{huisken_optical_2004} Contrairement à la microscopie confocale classique, où l’échantillon est illuminé dans son ensemble, la microscopie light-sheet éclaire uniquement un plan fin de l’échantillon à la fois à l’aide d’un faisceau lumineux en forme de feuillet. Ce plan est ensuite déplacé à travers l’échantillon pour acquérir une série d’images optiques (stack), qui sont ensuite assemblées pour reconstituer le volume complet en 3D.\\
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{images/lightsheet.png}
+    \caption{Schéma du principe de la microscopie light-sheet.~\cite{noauthor_zeiss_nodate}}
+    \label{fig:light_sheet}
+\end{figure}
+
+Cette approche présente plusieurs avantages majeurs :
+\begin{itemize}
+    \item \textbf{Faible phototoxicité et photoblanchiment} : Seule la tranche observée est illuminée, ce qui réduit considérablement les dommages causés aux cellules vivantes et permet de suivre le développement embryonnaire sur de longues périodes.
+    \item \textbf{Acquisition rapide} : L’imagerie d’un plan entier à chaque prise permet de capturer rapidement des volumes entiers, facilitant l’observation de processus dynamiques comme la morphogenèse.
+    \item \textbf{Haute résolution 3D} : La combinaison de multiples plans optiques permet d’obtenir une reconstruction précise de la structure cellulaire et tissulaire à l’échelle subcellulaire.
+\end{itemize}
+
+Dans le cadre de ce projet, la microscopie light-sheet a permis d’obtenir des images 3D+t de haute qualité des embryons d’ascidies, essentielles pour l’analyse morphologique détaillée des cellules et le suivi de leur évolution au cours du développement.
+
+
+
+
+\subsection{\textit{MorphoNet} : plateforme d’analyse morphologique}
+
+Pour mener à bien l’analyse morphologique des embryons d’ascidies, nous avons utilisé la plateforme open-source \textit{MorphoNet}~\cite{leggio_morphonet_2019}, développée par l’équipe ICAR (LIRMM, Montpellier). \textit{MorphoNet} offre un environnement interactif permettant la visualisation, l’exploration et l’édition de structures cellulaires segmentées en 3D+t, ce qui en fait un outil particulièrement adapté à l’étude de données volumineuses issues de la microscopie light-sheet.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{images/morphonet.png}
+    \caption{Interface de MorphoNet, illustrant la visualisation 3D des cellules segmentées et la coloration par type cellulaire.}
+    \label{fig:morphonet}
+\end{figure}
+
+Dans le cadre de ce travail, \textit{MorphoNet} a joué un rôle central à plusieurs niveaux. D’une part, il a permis de valider la qualité des segmentations en offrant une visualisation directe des cellules et de leur organisation spatiale à différents stades du développement embryonnaire. D’autre part, ses fonctionnalités de coloration et d’annotation ont facilité l’identification et la comparaison des différents types cellulaires, en attribuant des couleurs distinctes selon le groupe ou le destin cellulaire.
+
+Enfin, \textit{MorphoNet} a servi de passerelle entre l’exploration qualitative des données (inspection visuelle, détection d’artefacts, navigation dans les embryons) et l’analyse quantitative, grâce à l’export des propriétés morphologiques extraites pour chaque cellule. Ces descripteurs ont constitué la base des analyses statistiques et de classification présentées dans la suite du rapport. Ainsi, l’intégration de \textit{MorphoNet} dans le flux de travail a permis d’assurer la cohérence entre observation, validation et quantification morphologique, tout en facilitant l’interprétation des résultats.
+
+
+\subsection{DATA !}
+% Parler de la DATA, de la segmentation, des images 3D+t, de l'export des données morphologiques, type cellulaire, stade morphologique, etc.
+
+\subsection{Morphométrie chez l'embryon d'ascidie}
+
+% Parler de la morphometrie, intro forme 3D MESH, DESCRIPETUR( méthode utilisée), LANDMARK (pas dispo vs certain comme le crane evolution) 
+
+La morphométrie est la science qui vise à quantifier et à analyser la forme des objets biologiques, en particulier dans le contexte de la biologie du développement et de l’évolution. Elle repose sur l’extraction de descripteurs géométriques à partir de représentations tridimensionnelles (3D) des structures étudiées, souvent sous forme de maillages (meshes) issus de la segmentation d’images.
+
+Deux grandes approches existent en morphométrie :
+\begin{itemize}
+    \item \textbf{Morphométrie basée sur les landmarks} : Cette méthode consiste à placer des points homologues (landmarks) sur les structures, permettant des comparaisons précises de forme entre individus. Elle est largement utilisée en morphométrie géométrique, notamment pour l’étude de structures présentant des repères anatomiques bien définis, comme le crâne en évolution humaine~\cite{bookstein_landmark_1997}. Cependant, cette approche nécessite l’identification manuelle ou automatique de points de repère fiables, ce qui n’est pas toujours possible pour des objets dépourvus de telles références, comme les cellules embryonnaires.
+    \item \textbf{Morphométrie basée sur des descripteurs globaux} : Lorsque les landmarks ne sont pas disponibles ou pertinents, la forme est caractérisée par des descripteurs morphologiques globaux extraits du volume segmenté. Ces descripteurs incluent des mesures de taille (volume, surface), de compacité, d’allongement, ou encore des invariants géométriques. Cette approche permet une quantification objective et automatisée de la morphologie, adaptée à des structures complexes ou peu différenciées.
+\end{itemize}
+
+Dans ce travail, l’absence de landmarks anatomiques fiables sur les cellules d’ascidie nous a conduits à privilégier une approche morphométrique basée sur l’extraction de descripteurs morphologiques globaux. À partir des volumes segmentés, nous avons utilisé des outils de traitement d’image pour calculer un ensemble de propriétés quantitatives, permettant de comparer et de classifier les cellules selon leur morphologie. 
+
+
+
+\subsubsection{Descripteurs morphologiques}
+% PK INVARIANTE PAR ROTATION
+% Préciser qu'il n'y a pas que scikit-images mais aussi d'autres comme surface, compactness, smoothness
+Dans cette première phase d'analyse, seuls les descripteurs morphologiques invariantes par rotation ont été retenues. Ce choix  s'explique par le fait que les embryons d'ascidie peuvent présenter des orientations variables entre eux. En sélectionnant des descripteurs indépendants de l'orientation spatiale (comme le volume, la compacité, etc.), on s'assure que les différences mesurées entre cellules reflètent des variations morphologiques intrinsèques, et non des artefacts liés à la position ou à la rotation de l'embryon dans le champ d'observation.\\
+
+Le choix des caractéristiques les plus discriminantes est donc guidé par cette contrainte d'invariance, afin de garantir la robustesse et la comparabilité des analyses morphologiques entre individus. La plupart des descripteurs ont été calculés à l'aide de la library \texttt{scikit-image}~\cite{ref_scikit}, mais également d'autres comme la compacité, le rapport des axes ont été calculés par nos propres moyens. Voici les descripteurs morphologiques disponibles pour chaque cellule, qui sont ensuite utilisés pour la classification et l'analyse morphologique :
+
+\begin{itemize}
+    \item \texttt{Volume} : le volume de la cellule, calculé à partir de l’image 3D segmentée.
+    \item \texttt{Volume de la boîte englobante (bounding box)} : le volume du parallélépipède entourant complètement la cellule.
+    \item \texttt{Longueur de l'axe majeur (axis\_major\_length)} : longueur de l'axe majeur de l'ellipse qui représente au mieux la forme de la région.
+    \item \texttt{Longueur de l'axe mineur (axis\_minor\_length)} : longueur de l'axe mineur de l'ellipse qui représente la région.
+    \item \texttt{Nombre d'Euler (euler\_number)} : mesure topologique de la région, calculée comme le nombre de composants connectés moins le nombre de trous.
+    \item \texttt{Diamètre maximal de Feret (feret\_diameter\_max)} : la plus grande distance entre deux points sur le contour de la région.
+    \item \texttt{Moments de Hu (moments\_hu)} : invariants par translation, mise à l'échelle et rotation, qui résument la forme. \textit{NON DISPONIBLE}
+    \item \texttt{Solidité (solidity)} : rapport entre le volume de la région et le volume de son enveloppe convexe.
+    \item \texttt{Extent (extent)} : rapport entre le volume de la région et le volume de sa bounding box.
+    \item \texttt{Centroïde local (centroid\_local)} : coordonnées du centre de masse calculées par rapport à la boîte englobante.
+    \item \texttt{Valeurs propres du tenseur d'inertie (inertia\_tensor\_eigvals)} : valeurs propres du tenseur d'inertie, renseignant sur la distribution de la masse.
+    \item \texttt{Rapport des axes (axis\_ratio)} : rapport entre la longueur de l'axe majeur et celle de l'axe mineur. \footcite{Propriete ajoutee en faisant le rapport de axis_major_length et axis_minor_length}
+    \item \texttt{Diamètre équivalent (equivalent\_diameter\_area)} : diamètre d'un cercle ayant la même aire que la région.
+    \item \texttt{Compacité (compactness)} : rapport entre le volume de la région et le volume de sa surface, indiquant la régularité de la forme.
+    \item \texttt{Lissité (roughness)} : mesure de la régularité de la surface, calculée comme le rapport entre la surface de la région et le volume de sa boîte englobante.
+\end{itemize}
+
+Certains descripteurs, comme \texttt{moments\_hu}, n'ont pas été retenus car leur calcul s'est avéré trop coûteux en temps de calcul sur l'ensemble des cellules. En raison de la complexité algorithmique de ces mesures appliquées à des structures cellulaires 3D, leur extraction pour de grands jeux de données n'était pas compatible avec les contraintes de temps de l'étude.
+
+
+
+\subsubsection{Différence significative des descripteurs entre les types cellulaires}
+
+Pour identifier les propriétés morphologiques capables de distinguer les groupes de cellules, il est nécessaire de tester si leur distribution diffère significativement entre groupes. Les propriétés extraites ne suivant généralement pas une distribution normale, un test non paramétrique a été utilisé.\\
+
+Le test de Kruskal-Wallis répond à ce besoin : il compare les distributions d’une variable quantitative entre plusieurs groupes indépendants, sans supposer la normalité ni l’homogénéité des variances \cite{}. Chaque valeur est remplacée par son rang, puis la somme des rangs est comparée entre groupes pour détecter d’éventuelles différences significatives.
+
+Dans notre analyse, ce test a été appliqué à chaque propriété morphologique. Il en ressort que \texttt{equivalent\_diameter\_area} et \texttt{euler\_number} ne diffèrent pas significativement entre groupes et peuvent donc être écartées. Les autres propriétés, en revanche, présentent des différences significatives et sont conservées pour la classification.
+
+
+
+% \subsubsection{Analyse de la matrice de corrélation}
+
+% % JE ne sais pas si c'est utile de le mettre dans le rapport, mais je le mets quand même pour l'instant
+
+% % Car ça permet de voir si les propriétés sont corrélées entre elles et donc si on peut en supprimer certaines, mais je n'en supprime pas après, car elles apportnent toute à la clusterisation
+
+% La matrice de corrélation entre les différentes caractéristiques morphologiques permet d'identifier les relations entre ces caractéristiques. En analysant cette matrice, nous pouvons repérer les caractéristiques qui sont fortement corrélées entre elles, ce qui peut indiquer qu'elles mesurent des aspects similaires de la morphologie cellulaire. Cela nous aide à réduire la redondance en sélectionnant un sous-ensemble de caractéristiques qui apportent des informations complémentaires et pertinentes pour la classification des cellules.
+
+% \begin{figure}[H]
+%     \centering
+%     \includegraphics[width=1\textwidth]{images/corrmatall.png}
+%     \caption{Matrice de corrélation entre toutes les caractéristiques morphologiques, indépendante de l'orientation de l'embryon}
+%     \label{fig:correlation_matrix}
+% \end{figure}
+
+% On remarque que certaines propriétés sont fortement corrélées entre elles, ce qui peut indiquer qu'elles mesurent des aspects similaires de la morphologie cellulaire. Par exemple, le volume et le volume de la boîte englobante sont fortement corrélés, ce qui est logique puisque ces deux propriétés sont directement liées à la taille de la cellule.
+
+% Dans les cas ou plusieurs propriétés sont fortement corrélées, il peut etre judicieux de ne conserver qu'une seule de ces propriétés pour éviter la redondance dans l'analyse.
+
+% En revanche, on remarque que \texttt{extent} et \texttt{solidity} et \texttt{rapport\_axis} sont très peu corrélés avec les autres propriétés morphologiques. Cela peut indiquer qu'elles mesurent des aspects différents de la morphologie cellulaire et qu'elles pourraient être utiles pour la classification des cellules.
+
+% % ADD ccl de la matrice de corrélation
+
+
+
+
+\subsubsection{Réduction de dimensionnalité}
+
+La réduction de dimensionnalité est une étape clé dans l’analyse de données morphologiques lorsque celles-ci sont décrites par un grand nombre de descripteurs. L’objectif est de projeter ces données, initialement représentées dans un espace de haute dimension (autant de dimensions que de descripteurs morphologiques dans notre cas), vers un espace de dimension plus faible tout en conservant l’essentiel de la variance et de la structure des données.
+
+Cette approche présente plusieurs intérêts : elle facilite la visualisation et l’interprétation des relations entre les cellules, réduit la redondance et améliore la robustesse des analyses statistiques ultérieures.
+
+Dans le cadre de cette étude, la réduction de dimensionnalité permet de synthétiser l’information morphologique, d’identifier les axes principaux de variation et de détecter d’éventuels regroupements ou tendances parmi les populations cellulaires. Plusieurs méthodes existent pour cela, parmi lesquelles la PCA~\cite{hotelling_analysis_nodate}, l’UMAP \cite{mcinnes_umap_2020} et le t-SNE \cite{van_der_maaten_visualizing_2008}, chacune présentant des avantages et des limites spécifiques. 
+
+% ADD REF METHODES
+
+\begin{itemize}
+    \renewcommand{\labelitemi}{$\cdot$}
+    \item \textbf{PCA (Principal Component Analysis)} :
+    \begin{itemize}
+        \item \textbf{Avantages} :
+        \begin{itemize}
+            \item Méthode linéaire et rapide à calculer.
+            \item Préserve la structure globale des données.
+            \item Les axes principaux sont interprétables, ce qui permet de comprendre quelles variables influencent le plus chaque composante.
+        \end{itemize}
+        \item \textbf{Inconvénients} :
+        \begin{itemize}
+            \item Ne capture pas les relations non linéaires entre les données.
+            \item Peut perdre des informations importantes si les données sont fortement non linéaires.
+        \end{itemize}
+    \end{itemize}
+
+    \item \textbf{t-SNE (t-Distributed Stochastic Neighbor Embedding)} :
+    \begin{itemize}
+        \item \textbf{Avantages} :
+        \begin{itemize}
+            \item Très efficace pour visualiser des structures locales dans les données, comme des clusters.
+            \item Capable de capturer des relations non linéaires complexes.
+        \end{itemize}
+        \item \textbf{Inconvénients} :
+        \begin{itemize}
+            \item Méthode non déterministe : les résultats peuvent varier d'une exécution à l'autre.
+            \item Sensible aux hyperparamètres (comme le \textit{perplexity}), ce qui peut rendre son utilisation délicate.
+            \item Ne conserve pas la structure globale des données.
+            \item Plus coûteux en temps de calcul que la PCA.
+        \end{itemize}
+    \end{itemize}
+
+    \item \textbf{UMAP (Uniform Manifold Approximation and Projection)} :
+    \begin{itemize}
+        \item \textbf{Avantages} :
+        \begin{itemize}
+            \item Préserve à la fois la structure locale et globale des données.
+            \item Plus rapide à calculer que t-SNE pour des ensembles de données volumineux.
+        \end{itemize}
+        \item \textbf{Inconvénients} :
+        \begin{itemize}
+            \item Sensible aux choix des hyperparamètres.
+            \item Moins interprétable que la PCA.
+        \end{itemize}
+    \end{itemize}
+\end{itemize}
+
+Le choix de la méthode de réduction de dimensionnalité doit être guidé par la nature des données, les objectifs de l’analyse et la nécessité d’interprétabilité. 
+Dans notre étude, nous avons retenu la PCA (Analyse en Composantes Principales) car il s’agit d’une méthode linéaire robuste, adaptée à des données quantitatives présentant des corrélations entre variables. La PCA maximise la variance expliquée par chaque axe, ce qui permet de synthétiser l’information morphologique tout en limitant la perte d’information. 
+
+Par ailleurs, la PCA offre une interprétation directe des axes principaux en termes de contribution des variables initiales, facilitant l’identification des propriétés morphologiques discriminantes. Enfin, sa rapidité de calcul et sa reproductibilité en font un choix pertinent pour l’exploration et la visualisation de grandes bases de données morphologiques.
+
+
+\subsubsection{Normalisation des données}
+
+La normalisation des données constitue une étape essentielle dans le prétraitement avant l'application de la PCA. Elle permet de mettre les différentes caractéristiques sur une échelle comparable, garantissant ainsi que chacune contribue équitablement à l'analyse.
+
+Dans un premier temps, il est nécessaire d'examiner la distribution des données. Si celles-ci suivent une distribution normale, la méthode de standardisation via le \texttt{StandardScaler} de \texttt{scikit-learn} \cite{scikit-learn} est appropriée. Cette méthode consiste à centrer les données en soustrayant la moyenne et en divisant par l'écart type, ce qui produit des données centrées autour de zéro avec une variance unitaire. En revanche, si les données présentent des valeurs aberrantes ou ne suivent pas une distribution normale, il est préférable d'utiliser d'autres techniques de normalisation, telles que le \texttt{MinMaxScaler}.
+
+La normalisation \texttt{MinMaxScaler}\footcite{https://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.MinMaxScaler.html} consiste à transformer chaque variable afin que ses valeurs soient ramenées dans un intervalle défini, généralement [0, 1]. Formellement, pour une variable $x$ et une observation $i$, la transformation s'écrit :
+\[
+x_i^{\text{norm}} = \frac{x_i - x_{\min}}{x_{\max} - x_{\min}}
+\]
+où $x_{\min}$ et $x_{\max}$ représentent respectivement la valeur minimale et maximale de la variable $x$ dans l'ensemble des données.
+
+Cette méthode présente plusieurs avantages dans le contexte de l'analyse morphologique :
+\begin{itemize}
+    \item Elle préserve la distribution d'origine des variables, contrairement à la standardisation qui suppose une distribution normale.
+    \item Elle est robuste face aux différences d'échelle entre les variables, assurant que chacune contribue de manière équitable à l'analyse en composantes principales.
+    \item Elle limite l'influence des valeurs extrêmes, ce qui est particulièrement pertinent lorsque les variables présentent des distributions asymétriques ou des outliers, souvent lié à des problèmes de segmentation.
+\end{itemize}
+
+En ramenant toutes les variables dans le même intervalle, la normalisation \texttt{MinMaxScaler} permet d'éviter qu'une propriété morphologique à grande amplitude domine l'analyse, garantissant ainsi une pondération équilibrée des différentes caractéristiques lors de la réduction de dimensionnalité.\\
+
+Dans le cadre de cette étude, l'analyse de la distribution des variables morphologiques a révélé que nos données sont non-normales. Par conséquent, une normalisation par \texttt{MinMaxScaler} a été retenue afin d'assurer une pondération équitable des différentes propriétés lors de l'analyse en composantes principales.
+
+
+
+\subsection{Descritpion morphologique par analyse PCA}
+
+\subsubsection{Choix du stade embryonnaire}
+
+Parmi l'ensemble des embryons disponibles dans notre jeu de données, nous avons choisi de focaliser notre analyse sur le stade des 112 cellules, qui correspond à la phase de gastrulation.
+
+Chez les ascidies, la gastrulation est une étape clé du développement embryonnaire, caractérisée par d'importants mouvements morphogénétiques qui réorganisent les cellules pour former les feuillets embryonnaires primaires (ectoderme, mésoderme, endoderme). À ce stade, l'embryon conserve un nombre stable de cellules pendant une période prolongée, ce qui facilite l'observation et l'analyse des dynamiques cellulaires. La gastrulation des ascidies se distingue par un processus de repliement de l'embryon sur lui-même. Ce stade est particulièrement intéressant d'un point de vue biologique, car il marque le début de la différenciation cellulaire et de la régionalisation des tissus, tout en étant hautement conservé et reproductible entre individus. \cite{Patrick2010}
+
+
+\subsubsection{Projection PCA}
+
+La projection des données sur les deux premiers axes principaux de la PCA~\footcite{kernel de la PCA sur l'ensemble des embryons au stade 112 cellules} permet de visualiser la répartition des cellules dans un espace réduit. CITER GRAPH. Cette représentation facilite l’identification de groupes de cellules présentant des morphologies similaires.
+
+Nous détaillerons et discuterons plus en profondeur le choix et la pertinence des propriétés morphologiques retenues dans une section ultérieure de ce rapport.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{images/PCA2Dnofate.png}
+    \caption{Projection PCA des types cellulaires au premier pas de temps du stade 112 cellules de chaque embryon}
+    %\label{fig:3D_projection}
+\end{figure}
+
+% ADD GRAPH AVEC FORME
+
+Après avoir visualisé la projection des données sur les deux premiers axes principaux, il est pertinent d'évaluer dans quelle mesure ces axes résument l'information globale.L'analyse de la variance expliquée par les composantes principales constitue une étape essentielle pour évaluer la capacité de la PCA à résumer l'information contenue dans les données morphologiques.
+
+Dans notre cas, les deux premières composantes principales expliquent à elles seules 85\,\% de la variance totale, tandis que l'ajout d'une troisième composante porte ce taux à 93\,\%. Ce résultat indique que la structure morphologique des données peut être efficacement représentée dans un espace de faible dimension, avec une perte d'information minimale. Cette forte concentration de la variance sur les premiers axes valide l'utilisation de la PCA pour la visualisation et l'analyse morphologique des groupes cellulaires.
+
+\begin{table}[h]
+    \centering
+    \begin{tabular}{|c|c|c|}
+        \hline
+        \textbf{Dimensions de la PCA} & \textbf{\% de variance expliquée} & \textbf{\% cumulé de variance expliquée} \\ \hline
+        Dimension 1  & 59 & 59 \\ \hline
+        Dimension 2  & 26 & 85 \\ \hline
+        Dimension 3 & 8 & 93 \\ \hline
+        Dimension 4 & 4 & 97 \\ \hline
+        Dimension 5 & 2 & 99 \\ \hline
+    \end{tabular}
+    \caption{Tableau de la variance expliquée par les axes de la PCA}
+    \label{tab:variance_pca}
+\end{table}
+
+La contribution de chaque variable à la variance expliquée par les axes principaux de la PCA permet d’identifier quelles propriétés morphologiques influencent le plus la structuration des données. Cette analyse est essentielle pour interpréter les axes principaux et comprendre quels aspects de la morphologie cellulaire sont les plus discriminants.
+
+Pour chaque axe principal, la contribution d’une variable correspond à la part de la variance expliquée par cette variable sur l’axe considéré. Une forte contribution indique que la variable joue un rôle majeur dans la différenciation des groupes de cellules le long de cet axe.
+
+% \begin{figure}[H]
+%     \centering
+%     \includegraphics[width=0.9\textwidth]{images/contribpcanofate.png}
+%     \caption{Contribution, en pourcentage, de chaque variable à la variance expliquée par les axes de la PCA}
+%     %\label{fig:3D_projection}
+% \end{figure}
+
+
+
+% Dans votre tableau :
+\begin{table}[h]
+    \centering
+    \begin{tabular}{|l|c|c|c|}
+        \hline
+        \textbf{Propriétés morphologiques} & \textbf{\% PCA 1} & \textbf{\% PCA 2} & \textbf{\% PCA 3}\\ \hline
+        Volume  & \cellcolorval{16.9}16.9 & \cellcolorval{0.8}0.8 & \cellcolorval{0.2}0.2 \\ \hline
+        Volume bounding box  & \cellcolorval{10}10 & \cellcolorval{0.4}0.4 & \cellcolorval{0.3}0.3 \\ \hline
+        Longueur de l’axe majeur  & \cellcolorval{12.3}12.3 & \cellcolorval{5}5 & \cellcolorval{4.5}4.5 \\ \hline
+        Longueur de l’axe mineur  & \cellcolorval{11.7}11.7 & \cellcolorval{10.7}10.7 & \cellcolorval{8.7}8.7 \\ \hline
+        Extent  & \cellcolorval{0.0}0.0 & \cellcolorval{24.9}24.9 & \cellcolorval{20.7}20.7 \\ \hline
+        Valeur propre (1) du tenseur d'inertie   & \cellcolorval{11.8}11.8 & \cellcolorval{2.5}2.5 & \cellcolorval{2.3}2.3 \\ \hline
+        Valeur propre (2) du tenseur d'inertie  & \cellcolorval{11.1}11.1 & \cellcolorval{1.9}1.9 & \cellcolorval{2.1}2.1 \\ \hline
+        Valeur propre (3) du tenseur d'inertie  & \cellcolorval{13}13 & \cellcolorval{4.6}4.6 & \cellcolorval{4.2}4.2 \\ \hline
+        Volume convexe  & \cellcolorval{13.2}13.2 & \cellcolorval{0.0}0.0 & \cellcolorval{0.1}0.1 \\ \hline
+        Solidity  & \cellcolorval{0.0}0.0 & \cellcolorval{22}22 & \cellcolorval{31.1}31.1 \\ \hline
+        Rapport des axes  & \cellcolorval{0.2}0.2 & \cellcolorval{27.1}27.1 & \cellcolorval{25.8}25.8 \\ \hline
+    \end{tabular}
+    \caption{Tableau de la contribution, en pourcentage, de chaque propriété morphologique à la variance expliquée par les axes de la PCA}
+\end{table}
+
+
+
+%TABLEAU LATEX PLUTOT
+
+%% METTRE CA EN ANNEXE ????
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% \begin{figure}[H]
+%     \centering
+%     \includegraphics[width=0.6\textwidth]{images/expPCA1.png}
+%     \caption{Contribution, en pourcentage, de chaque variable à la variance expliquée par l'axe 1  de la PCA}
+%     %\label{fig:3D_projection}
+% \end{figure}
+
+% \begin{figure}[H]
+%     \centering
+%     \includegraphics[width=0.6\textwidth]{images/expPCA2.png}
+%     \caption{Contribution, en pourcentage, de chaque variable à la variance expliquée l'axe 2 de la PCA}
+%     %\label{fig:3D_projection}
+% \end{figure}
+
+% \begin{figure}[H]
+%     \centering
+%     \includegraphics[width=0.6\textwidth]{images/expPCA3.png}
+%     \caption{Contribution, en pourcentage, de chaque variable à la variance expliquée par l'axe 3 de la PCA}
+%     %\label{fig:3D_projection}
+% \end{figure}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+Le tableau ci-dessus présente la contribution (en pourcentage) de chaque propriété morphologique aux deux premiers axes de la PCA. On observe que :
+
+\begin{itemize}
+    \item L’axe 1 est principalement déterminé par les propriétés volumiques tel que le volume, le volume de la bounding box et le volume convexe. Également par les valeurs propres du tenseur d'inertie et des axes de l'ellipsoïde englobant, ce qui suggère que la taille et l’enveloppe des cellules sont des critères majeurs de variation morphologique.
+    \item L’axe 2 est davantage influencé par des propriétés telles que \texttt{extent}, \texttt{solidity} et \texttt{rapport\_axis}, qui reflètent la compacité, la convexité et l’allongement des cellules.
+\end{itemize}
+
+Cette répartition des contributions met en évidence que la discrimination morphologique des types cellulaires repose à la fois sur des critères de taille et de forme. L’analyse détaillée de ces contributions permet d’orienter le choix des propriétés à privilégier pour de futures analyses ou pour l’amélioration des méthodes de classification.
+
+\subsection{Évaluation et amélioration du clustering}
+
+\subsubsection{Méthodologie d’évaluation du clustering}
+
+Pour évaluer la qualité du regroupement des cellules selon leurs propriétés morphologiques, nous avons utilisé l’indice de silhouette (silhouette score), une métrique standard en analyse de clusters. L’indice de silhouette quantifie, pour chaque cellule, la cohésion intra-cluster (proximité avec les cellules du même groupe) et la séparation inter-cluster (distance aux cellules des autres groupes). Un score proche de 1 indique une bonne assignation, tandis qu’une valeur négative suggère une confusion entre clusters~\cite{Rousseeuw1987}.
+
+L’application de cette métrique à la projection PCA globale des cellules au stade 112 cellules, calculée sur les trois premiers axes principaux de la PCA, révèle un silhouette score de -0,13, traduisant une faible séparation entre les groupes morphologiques dans l’espace réduit. Cette observation est cohérente avec la visualisation, où les clusters apparaissent fortement superposés.\\ %citerfigure
+
+Afin de mieux caractériser la capacité discriminante des propriétés morphologiques, nous avons également calculé les scores de silhouette pour chaque paire de groupes cellulaires. Voici le tableau des silhouette scores en fonction des groupes de cellules :
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{images/matrice112nofate.png}
+    \caption{Matrice de silhouette score entre les groupes de cellules au stade 112 cellules, classés par moyenne de silhouette score}
+    %\label{fig:3D_projection}
+\end{figure}
+
+Ainsi, l'analyse des silhouette scores met en évidence les limites des propriétés morphologiques actuelles pour distinguer certains groupes cellulaires, soulignant la nécessité d'explorer de nouvelles approches ou d'enrichir le jeu de caractéristiques afin d'améliorer la qualité du clustering. Toutefois, il est important de noter que certains groupes de cellules présentent des morphologies très distinctes et sont bien séparés dans l'espace des caractéristiques, ce qui montre que les propriétés utilisées permettent déjà de différencier efficacement certains groupes cellulaires.
+
+
+
+
+
+\subsubsection{Améliroration du clustering}
+
+Le destin cellulaire "no\_fate" correspond à un groupe de cellules qui n'ont pas encore été assignées à un destin cellulaire spécifique. Cela peut inclure des cellules en cours de développement ou qui n'ont pas encore été observées dans un état différencié.\\
+
+On observe également une forte variabilité intra-groupe au sein de "no\_fate", ces cellules présentant des morphologies très diverses. Cette hétérogénéité interne contribue à augmenter la dispersion dans l'espace des caractéristiques morphologiques et peut nuire à la qualité du clustering.\\
+
+Il peut donc être utile d'exclure ces cellules non-différenciées dans le calcul de notre PCA, ainsi que dans le calcul de nos scores de silhouette. En effet, ces cellules peuvent introduire du bruit dans les données et fausser les résultats de l'analyse.\\
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{images/PCA2D.png}
+    \caption{Projection des données dans l'espace 3D de 8 embryons différents au premier pas de temps du stade 112 cellules, sans le groupe de cellules "no\_fate"}
+    %\label{fig:3D_projection}
+\end{figure}
+
+L'exclusion des cellules non-différenciées ("no\_fate") n'altère pas significativement la structure de la variance morphologique révélée par la PCA. L'analyse des contributions aux axes principaux confirme ainsi la robustesse des propriétés morphologiques sélectionnées pour discriminer les groupes cellulaires, même après cette exclusion.
+
+% \begin{figure}[H]
+%     \centering
+%     \includegraphics[width=0.7\textwidth]{images/contribPCA.png}
+%     \caption{Contribution, en pourcentage, de chaque variable à la variance expliquée par les axes de la PCA, sans le groupe de cellules "no\_fate"}
+%     %\label{fig:3D_projection}
+% \end{figure}
+
+\begin{table}[h]
+    \centering
+    \begin{tabular}{|l|c|c|c|}
+        \hline
+        \textbf{Propriétés morphologiques} & \textbf{\% PCA 1} & \textbf{\% PCA 2} & \textbf{\% PCA 3}\\ \hline
+        Volume  & \cellcolorval{18.9}18.9 & \cellcolorval{1.5}1.5 & \cellcolorval{0.3}0.3 \\ \hline
+        Volume bounding box  & \cellcolorval{9.7}9.7 & \cellcolorval{0.2}0.2 & \cellcolorval{0.0}0.0 \\ \hline
+        Longueur de l’axe majeur  & \cellcolorval{12.9}12.9 & \cellcolorval{3.4}3.4 & \cellcolorval{4.7}4.7 \\ \hline
+        Longueur de l’axe mineur  & \cellcolorval{11.3}11.3 & \cellcolorval{12.4}12.4 & \cellcolorval{10.2}10.2 \\ \hline
+        Extent  & \cellcolorval{0.4}0.4 & \cellcolorval{23.9}23.9 & \cellcolorval{10.3}10.3 \\ \hline
+        Valeur propre (1) du tenseur d'inertie   & \cellcolorval{12}12 & \cellcolorval{1.5}1.5 & \cellcolorval{2.7}2.7 \\ \hline
+        Valeur propre (2) du tenseur d'inertie  & \cellcolorval{11.2}11.2 & \cellcolorval{1.2}1.2 & \cellcolorval{2.4}2.4 \\ \hline
+        Valeur propre (3) du tenseur d'inertie  & \cellcolorval{10.9}10.9 & \cellcolorval{5.2}5.2 & \cellcolorval{3.9}3.9 \\ \hline
+        Volume convexe  & \cellcolorval{11.8}11.8 & \cellcolorval{0.1}0.1 & \cellcolorval{0.1}0.1 \\ \hline
+        Solidity  & \cellcolorval{0.4}0.4 & \cellcolorval{26.8}26.8 & \cellcolorval{38.7}38.7 \\ \hline
+        Rapport des axes  & \cellcolorval{0.5}0.5 & \cellcolorval{23.8}23.8 & \cellcolorval{26.6}26.6 \\ \hline
+    \end{tabular}
+    \caption{Tableau de la contribution, en pourcentage, de chaque propriété morphologique à la variance expliquée par les axes de la PCA}
+\end{table}
+
+
+
+
+En retirant les cellules non-différenciées, nous pouvons obtenir une meilleure séparation entre les différents groupes de cellules et améliorer la qualité de notre clustering. Le silhouette score passe de 0,36 à 0,39 en moyenne, ce qui indique que les cellules sont mieux classées dans leurs clusters. Comme en témoigne la matrice de silhouette score ci-dessous :\\
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{images/matrice112.png}
+    \caption{Matrice de silhouette score de référence entre les groupes de cellules}
+    %\label{fig:3D_projection}
+\end{figure}
+
+
+%%%%%%%%%%%%%%%%%
+
+% Après une analyse des silhouette scores, nous avons remarqué que certaines propriétés morphologique ne participait pas au bon fonctionnement de notre clustering.
+
+% C'est le cas de la propriété \texttt{centroid\_local} qui est très peu corrélée avec les autres propriétés morphologiques. L'ajouter aux propriété fait baisser la moyenne des silhouette scores.
+
+% expliquer pourquoi on a retiré les centroid local.
+
+Dans une démarche systématique d’optimisation du clustering, nous avons évalué l’influence de différentes combinaisons de propriétés morphologiques sur le score de silhouette moyen. Pour chaque sous-ensemble de propriétés, le score de silhouette a été calculé afin d’identifier la configuration maximisant la séparabilité des groupes cellulaires.
+
+L’analyse comparative a permis de retenir l’ensemble suivant, qui optimise le score de silhouette moyen (0,39) observé dans la matrice précédente : \texttt{volume}, \texttt{volume\_bbox}, \texttt{major\_axis\_length}, \texttt{minor\_axis\_length}, \texttt{extent}, \texttt{inertia\_tensor\_eigvals}, \texttt{volume\_convex}, \texttt{solidity} et \texttt{rapport\_axis}.
+
+Ce choix repose sur une approche empirique visant à sélectionner les propriétés les plus discriminantes pour la classification morphologique des cellules, conformément aux standards d’analyse en morphométrie cellulaire.
+
+
+
+
+
+
+
+
+\subsubsection{Limites actuelles et pistes d’amélioration du clustering morphologique}
+
+Prenons pour exemple \textbf{Anterior Ventral Neural Plate} et \textbf{Posterior Head Endoderm}, deux groupes de cellules qui ont un silhouette score élevé (0,79). En effet, on peut observer que les points sont bien séparés et qu'il n'y a pas de mélange entre les deux groupes. Cela indique que ces deux groupes de cellules ont des morphologies très différentes et qu'ils sont bien classés dans leurs clusters respectifs.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{images/silfort.png}
+    \caption{Projection PCA 3D de deux groupes avec un silhouette score élevé (0,79)}
+    %\label{fig:3D_projection}
+\end{figure}
+
+En revanche, prenons \textbf{Anterior Dorsal Neural Plate} et \textbf{Posterior Dorsal Neural Plate}, deux groupes de cellules qui ont un silhouette score faible (-0,04). En effet, on peut observer que les points sont mélangés et qu'il n'y a pas de séparation claire entre les deux groupes. Cela indique que ces deux groupes de cellules ont des morphologies similaires et qu'ils sont mal classés dans leurs clusters respectifs.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{images/silfaible.png}
+    \caption{Projection PCA 3D de deux groupes avec un silhouette score faible (-0,04)}
+    %\label{fig:3D_projection}
+\end{figure}
+
+Tout l'enjeu est d'améliorer le silhouette score de ce genre de groupe de cellules. En effet, ces groupes de cellules sont morphologiquement très similaires et il est difficile de les séparer. L'amélioration de notre clustering passe donc obligatoirement par l'ajout de nouvelles propriétés morphologiques. En effet, en intégrant de nouvelles caractéristiques, nous pouvons affiner notre analyse et obtenir des résultats plus précis.\\
+
+L'introduction de propriétés dépendantes de l'orientation pourrait s'avérer particulièrement pertinente pour distinguer des groupes de cellules présentant des morphologies proches, comme c'est le cas ici. En recalant les embryons dans un espace commun, il deviendrait possible d'exploiter des descripteurs sensibles à l'orientation, tels que certains moments d'ordre supérieur ou des mesures de position relative, afin d'améliorer la séparation entre ces groupes à faible silhouette score.\\
+
+En conclusion, l'analyse détaillée des propriétés morphologiques extraites à partir des images segmentées montre que, bien qu'elles permettent de distinguer efficacement certains groupes cellulaires présentant des morphologies très contrastées, elles restent insuffisantes pour séparer l'ensemble des types cellulaires présents dans l'embryon. Les scores de silhouette faibles ou négatifs observés pour plusieurs paires de groupes témoignent d'une forte similarité morphologique entre certains types cellulaires, rendant leur identification impossible sur la seule base des descripteurs géométriques utilisés. Ces résultats soulignent la nécessité d'intégrer de nouvelles propriétés, éventuellement dépendantes de l'orientation ou de la dynamique cellulaire, voire d'autres modalités de données, pour améliorer la discrimination et la classification des groupes cellulaires au cours du développement embryonnaire.
+
+
+\subsection{Évolution du score de silhouette au cours du développement}
+
+%%%%%%%% BIEN POSER LA QUESTION %%%%%%%%%
+
+Afin d’analyser l’évolution de la séparabilité morphologique au cours du développement, nous avons évalué le score de silhouette moyen à différents stades embryonnaires. Le score de silhouette moyen a été calculé pour chaque stade en fonction du nombre total de cellules présentes dans l’embryon, ce qui reflète également la diversité des types cellulaires à chaque étape.
+
+Les matrices de silhouette score détaillées pour chaque stade sont à retrouver en annexe.\\
+
+\begin{table}[h]
+    \centering
+    \begin{tabular}{|c|c|c|}
+        \hline
+        \textbf{Nombre de cellules} & \textbf{Silhouette Score Moyen} & \textbf{Nombre de types cellulaires} \\ \hline
+        64  & 0.48 & 13 \\ \hline
+        76  & 0.47 & 15 \\ \hline
+        112 & 0.39 & 18 \\ \hline
+        216 & 0.33 & 21 \\ \hline
+    \end{tabular}
+    \caption{Silhouette score moyen de 6 embryons en fonction du nombre de cellules dans l'embryon}
+    \label{tab:silhouette_scores}
+\end{table}
+
+Le tableau [table \ref{tab:silhouette_scores}] montre une décroissance progressive du silhouette score moyen à mesure que le nombre de cellules et de types cellulaires augmente. 
+
+% \begin{figure}[H]
+%     \centering
+%     \includegraphics[width=0.6\textwidth]{images/sil_fate.png}
+%     \caption{Tableau de silhouette score moyen de chaque groupe cellulaire présent au stade 64 cellules, pour plusieurs stades embryonnaires}
+%     %\label{fig:3D_projection}
+% \end{figure}
+
+% Un graph est surement mieux que ce tableau car trop long
+\begin{table}[h]
+    \centering
+    \begin{tabular}{|l|c|c|c|c|}
+        \hline
+        \textbf{Types cellulaires} & \textbf{64 cellules} & \textbf{76 cellules} & \textbf{112 cellules} & \textbf{216 cellules} \\ \hline
+        Germ Line  & 0.73 & 0.67 & 0.52 & 0.32\\ \hline
+        Posterior Head Endoderm  & 0.68 & 0.66 & 0.67 & 0.53\\ \hline
+        Anterior Head Endoderm  & 0.54 & 0.54 & 0.55 & 0.49\\ \hline
+        1st Lineage, Notochord  & 0.53 & 0.45 & 0.37 & 0.26\\ \hline
+        Trunk Ventral Cell  & 0.51 & 0.44 & 0.36 & 0.27\\ \hline
+        Mesenchyme  & 0.49 & 0.32 & 0.37 & 0.3\\ \hline
+        Trunk Lateral Cell  & 0.47 & 0.52 & 0.34 & 0.23\\ \hline
+        Anterior Ventral Neural Plate  & 0.46 & 0.42 & 0.4 & 0.32\\ \hline
+        Posterior Ventral Neural Plate  & 0.44 & 0.48 & 0.34 & 0.22\\ \hline
+        Anterior Dorsal Neural Plate  & 0.43 & 0.42 & 0.35 & 0.32\\ \hline
+        1st Lineage, Tail Muscle  & 0.4 & 0.5 & 0.28 & 0.38\\ \hline
+        LTE  & 0.38 & 0.39 & 0.32 & 0.31\\ \hline
+        Head Epidermis  & 0.36 & 0.4 & 0.34 & 0.48\\ \hline
+    \end{tabular}
+    \caption{Tableau du silhouette score moyen des types cellulaires de 6 embryons en fonction du stade cellulaire}
+    \label{tab:silhouette_scores}
+\end{table}
+
+L’observation d’une diminution progressive du score de silhouette moyen au cours du développement embryonnaire, à la fois à l’échelle globale et au sein de la plupart des groupes cellulaires (par exemple, le score du groupe Germ Line passant de 0,73 à 0,32 entre les stades 64 et 216 cellules), met en évidence une perte graduelle de séparabilité morphologique entre les types cellulaires à mesure que l’embryon se complexifie.
+
+Ce phénomène peut être interprété à la lumière de plusieurs facteurs biologiques et techniques :
+
+\begin{itemize}
+    \item \textbf{Augmentation de la complexité morphologique et cellulaire} : L’accroissement du nombre de types cellulaires au fil du développement introduit une diversité morphologique croissante. Cette diversification s’accompagne d’un recouvrement plus important des distributions de descripteurs morphologiques entre groupes, en particulier pour les types cellulaires présentant des morphologies proches. La capacité discriminante des descripteurs globaux utilisés atteint alors ses limites, ce qui se traduit par une baisse du score de silhouette moyen.
+    
+    \item \textbf{Hétérogénéité intra-groupe} : À mesure que les cellules se spécialisent et que les processus morphogénétiques s’intensifient (mouvements tissulaires, différenciation, remodelage), la variabilité morphologique au sein d’un même groupe cellulaire tend à augmenter. Cette dispersion intra-groupe réduit la cohésion des clusters et contribue à la diminution du score de silhouette.
+    
+    \item \textbf{Effet de la résolution spatiale} : Le développement embryonnaire s’accompagne d’une diminution progressive du volume moyen des cellules, conséquence directe des divisions cellulaires successives. À des stades avancés, chaque cellule est représentée par un nombre de voxels plus restreint dans les images segmentées, ce qui limite la précision des mesures morphométriques.
+    
+    \item \textbf{Limites des descripteurs morphologiques globaux} : Les descripteurs utilisés, invariants par rotation et principalement basés sur la géométrie globale, peuvent ne pas capturer certaines subtilités morphologiques ou différences fines entre types cellulaires. À mesure que la complexité cellulaire augmente, il devient nécessaire d’enrichir le jeu de descripteurs (par exemple, en intégrant des mesures de texture, de relations spatiales ou de dynamique cellulaire) pour maintenir une capacité discriminante suffisante.
+\end{itemize}
+
+[ADD  \texttt{partie sur l'augmentation du silhouette score de certains groupes de cellules au cours du développement}]\\
+La diminution du score de silhouette moyen au cours du développement reflète à la fois la complexification biologique de l’embryon et les limites méthodologiques inhérentes à l’analyse morphométrique sur des images segmentées. Pour pallier ces limitations, il serait pertinent d’envisager l’intégration de nouveaux descripteurs morphologiques, l’amélioration des méthodes de segmentation à haute résolution. Ces pistes pourraient permettre de mieux appréhender la diversité morphologique cellulaire et d’affiner la classification des types cellulaires à des stades avancés du développement embryonnaire.
+
+% Pour améliorer le silhouette score à ces stades avancés, plusieurs pistes peuvent être envisagées :
+% \begin{itemize}
+%     \item \textbf{Ajout de nouvelles propriétés morphologiques} : Intégrer des caractéristiques supplémentaires qui capturent des aspects spécifiques de la morphologie cellulaire pourrait aider à mieux différencier les types cellulaires.
+
+%     \item \textbf{Recalage spatial des embryons} : En alignant les embryons dans un espace commun, il serait possible d'exploiter des propriétés dépendantes de l'orientation, comme les moments d'ordre supérieur, pour affiner le clustering.
+%     \item \textbf{Analyse temporelle} : Étudier l'évolution des morphologies cellulaires au fil du temps pourrait révéler des dynamiques spécifiques à certains types cellulaires, facilitant leur classification.
+% \end{itemize}
+
+% En conclusion, bien que le silhouette score moyen diminue avec le développement embryonnaire, cette tendance reflète principalement l'augmentation de la complexité des données. Une combinaison d'approches méthodologiques et d'ajouts de nouvelles propriétés pourrait permettre de surmonter ces défis et d'améliorer la qualité du clustering.
+
+
+
+% Dans le graphique ci-dessous (embryon pm-8 au stade 112 cellules), on remarque que au fil du temps la plupart des cellules ont tendances à devenir plus sphériques.
+
+% \begin{figure}[H]
+%     \centering
+%     \includegraphics[width=1\textwidth]{images/cercle.png}
+%     \caption{Matrice de silhouette score entre les groupes de cellules, avec les nouvelles propriétés morphologiques M1 M2 et M3}
+%     %\label{fig:3D_projection}
+% \end{figure}
+
+
+% \subsection{Perspectives}
+
+% Les travaux réalisés jusqu'à présent ont permis de poser les bases d'une analyse approfondie des variations morphologiques naturelles des embryons d'ascidies. Cependant, plusieurs pistes d'amélioration et d'approfondissement peuvent être envisagées pour aller plus loin dans cette étude.
+
+% \begin{itemize}
+%     \item \textbf{Ajout de nouvelles propriétés morphologiques} : Bien que de nombreuses propriétés morphologiques aient été analysées, l'ajout de nouvelles caractéristiques pourrait permettre de mieux différencier les groupes de cellules ayant des morphologies similaires. Par exemple, des propriétés basées sur la texture ou des moments d'ordre supérieur pourraient être explorées pour capturer des aspects plus subtils de la morphologie cellulaire.
+
+%     \item \textbf{Recalage spatial des embryons} : Actuellement, les propriétés utilisées sont invariantes par rotation pour éviter les biais liés à l'orientation des embryons. Cependant, un recalage spatial des embryons dans un espace commun pourrait permettre d'exploiter des propriétés dépendantes de l'orientation, comme les moments ou les relations spatiales entre les cellules. Cela pourrait enrichir l'analyse et améliorer la qualité du clustering.
+
+%     \item \textbf{Analyse temporelle} : L'intégration de la dimension temporelle dans l'analyse permettrait d'étudier l'évolution des morphologies cellulaires au fil du temps. Cela pourrait révéler des dynamiques spécifiques à certains types cellulaires, facilitant leur classification et offrant une meilleure compréhension des processus morphogénétiques.
+
+%     \item \textbf{Intégration de données mécaniques} : En parallèle des propriétés morphologiques, l'intégration de données mécaniques, comme les forces exercées par les cellules ou les propriétés élastiques des tissus, pourrait offrir une perspective complémentaire pour comprendre les mécanismes sous-jacents à la morphogenèse.
+% \end{itemize}

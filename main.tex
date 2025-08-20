@@ -1,0 +1,113 @@
+\documentclass[a4paper, 10pt]{article}
+
+% Minimum packages
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage[top=2cm, bottom=2cm, left=2cm, right=2cm]{geometry}
+
+%Useful packages
+\usepackage{afterpage}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+\usepackage{multicol}
+
+
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{subfig}
+\usepackage{enumitem}
+\usepackage{changepage}
+\graphicspath{{images/}}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{listings}
+%\usepackage[nottoc]{tocbibind}
+\usepackage{gensymb}
+\usepackage[backend=biber, style=science]{biblatex}
+\usepackage{tikz,tkz-tab}
+\usepackage{lastpage} % Package pour LastPage
+\usepackage{float}
+\usepackage[table]{xcolor}
+
+% \DeclareFieldFormat{labelnumber}{\textsuperscript{#1}}
+% \DeclareFieldFormat{shorthandlabel}{\textsuperscript{#1}}
+
+% \renewcommand*{\mkbibparens}[1]{#1}
+% \renewcommand*{\mkbibbrackets}[1]{#1}
+
+% Définissez une palette de couleurs (par exemple du blanc au rouge)
+\newcommand{\cellcolorval}[1]{%
+    \ifdim #1 pt > 30 pt \cellcolor{blue!65}\else%
+    \ifdim #1 pt > 25 pt \cellcolor{blue!55}\else%
+    \ifdim #1 pt > 20 pt \cellcolor{blue!45}\else%
+    \ifdim #1 pt > 15 pt \cellcolor{blue!35}\else%
+    \ifdim #1 pt > 10 pt \cellcolor{blue!25}\else%
+    \ifdim #1 pt > 5 pt \cellcolor{blue!15}\else%
+    \ifdim #1 pt > 0 pt \cellcolor{blue!5}\else%
+    \cellcolor{white}\fi\fi\fi\fi\fi\fi\fi%
+}
+
+
+
+\pagestyle{fancy}
+\fancyhf{} % Réinitialise les en-têtes et pieds de page
+\renewcommand{\headrulewidth}{1pt}
+\renewcommand{\footrulewidth}{0.5pt} % Règle pour le pied de page
+\fancyfoot[R]{page \thepage \hspace{1pt} of \pageref{LastPage}}%
+
+\addbibresource{library.bib}
+
+\pagenumbering{arabic}
+
+\begin{document}
+
+\input{sections/PageTitre.tex}
+\newpage % page blanche
+
+~
+\newpage
+
+\thispagestyle{empty}
+\input{sections/Remerciements.tex}
+\newpage
+
+\tableofcontents
+\newpage
+
+% \listoffigures
+
+\thispagestyle{empty} %pour pas de section en haut 
+~
+\newpage
+
+\stepcounter{page}
+
+\thispagestyle{empty}
+\pagenumbering{arabic}
+\input{sections/Introduction.tex}
+\newpage
+
+% \thispagestyle{empty}
+% \input{sections/Entreprise.tex}
+% \newpage
+
+\thispagestyle{empty}
+\input{sections/Corps.tex}
+\newpage
+
+\thispagestyle{empty}
+\input{sections/Conclusion1.tex}
+\newpage
+
+\thispagestyle{empty}
+\input{sections/Corps2.tex}
+\newpage
+
+\thispagestyle{empty}
+\input{sections/annexe.tex}
+\newpage
+
+\printbibliography
+
+\end{document}

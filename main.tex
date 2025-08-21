@@ -24,7 +24,17 @@
 \usepackage{listings}
 %\usepackage[nottoc]{tocbibind}
 \usepackage{gensymb}
-\usepackage[backend=biber, style=science]{biblatex}
+\usepackage[backend=biber, style=numeric, sorting=none]{biblatex}
+
+% Mettre toutes les citations en exposant
+\DeclareCiteCommand{\cite}[\mkbibsuperscript]
+  {\usebibmacro{prenote}}
+  {\usebibmacro{citeindex}%
+   \usebibmacro{cite}}
+  {\multicitedelim}
+  {\usebibmacro{postnote}}
+
+
 \usepackage{tikz,tkz-tab}
 \usepackage{lastpage} % Package pour LastPage
 \usepackage{float}

@@ -96,15 +96,15 @@
     </bcf:option>
     <bcf:option type="singlevalued">
       <bcf:key>maxbibnames</bcf:key>
-      <bcf:value>5</bcf:value>
+      <bcf:value>3</bcf:value>
     </bcf:option>
     <bcf:option type="singlevalued">
       <bcf:key>maxcitenames</bcf:key>
-      <bcf:value>2</bcf:value>
+      <bcf:value>3</bcf:value>
     </bcf:option>
     <bcf:option type="singlevalued">
       <bcf:key>maxsortnames</bcf:key>
-      <bcf:value>5</bcf:value>
+      <bcf:value>3</bcf:value>
     </bcf:option>
     <bcf:option type="singlevalued">
       <bcf:key>maxitems</bcf:key>
@@ -204,7 +204,7 @@
     </bcf:option>
     <bcf:option type="singlevalued">
       <bcf:key>useprefix</bcf:key>
-      <bcf:value>1</bcf:value>
+      <bcf:value>0</bcf:value>
     </bcf:option>
     <bcf:option type="singlevalued">
       <bcf:key>useafterword</bcf:key>
@@ -331,15 +331,15 @@
     </bcf:option>
     <bcf:option type="singlevalued">
       <bcf:key>maxbibnames</bcf:key>
-      <bcf:value>5</bcf:value>
+      <bcf:value>3</bcf:value>
     </bcf:option>
     <bcf:option type="singlevalued">
       <bcf:key>maxcitenames</bcf:key>
-      <bcf:value>2</bcf:value>
+      <bcf:value>3</bcf:value>
     </bcf:option>
     <bcf:option type="singlevalued">
       <bcf:key>maxsortnames</bcf:key>
-      <bcf:value>5</bcf:value>
+      <bcf:value>3</bcf:value>
     </bcf:option>
     <bcf:option type="singlevalued">
       <bcf:key>maxitems</bcf:key>
@@ -419,7 +419,7 @@
     </bcf:option>
     <bcf:option type="singlevalued">
       <bcf:key>useprefix</bcf:key>
-      <bcf:value>1</bcf:value>
+      <bcf:value>0</bcf:value>
     </bcf:option>
     <bcf:option type="singlevalued">
       <bcf:key>useafterword</bcf:key>
@@ -642,8 +642,6 @@
     <bcf:option datatype="boolean">eprint</bcf:option>
     <bcf:option datatype="boolean">related</bcf:option>
     <bcf:option datatype="boolean">subentry</bcf:option>
-    <bcf:option datatype="boolean">articletitle</bcf:option>
-    <bcf:option datatype="boolean">subentrycomp</bcf:option>
     <bcf:option datatype="boolean">bibtexcaseprotection</bcf:option>
     <bcf:option datatype="integer">mincrossrefs</bcf:option>
     <bcf:option datatype="integer">minxrefs</bcf:option>
@@ -726,7 +724,6 @@
     <bcf:option datatype="boolean">eprint</bcf:option>
     <bcf:option datatype="boolean">related</bcf:option>
     <bcf:option datatype="boolean">subentry</bcf:option>
-    <bcf:option datatype="boolean">subentrycomp</bcf:option>
     <bcf:option datatype="boolean">bibtexcaseprotection</bcf:option>
     <bcf:option datatype="xml">labelalphatemplate</bcf:option>
     <bcf:option datatype="xml">translit</bcf:option>
@@ -815,7 +812,6 @@
     <bcf:option datatype="boolean" backendout="1">eprint</bcf:option>
     <bcf:option datatype="boolean" backendout="1">related</bcf:option>
     <bcf:option datatype="boolean" backendout="1">subentry</bcf:option>
-    <bcf:option datatype="boolean" backendout="1">subentrycomp</bcf:option>
     <bcf:option datatype="boolean" backendout="1">bibtexcaseprotection</bcf:option>
     <bcf:option datatype="integer" backendin="maxcitenames,maxbibnames,maxsortnames">maxnames</bcf:option>
     <bcf:option datatype="integer" backendin="mincitenames,minbibnames,minsortnames">minnames</bcf:option>
@@ -2366,57 +2362,7 @@
   </bcf:bibdata>
   <bcf:section number="0">
     <bcf:citekey order="1" intorder="1">lewis_Wolpert_1994</bcf:citekey>
-    <bcf:citekey order="2" intorder="1">guignard_contact_2020</bcf:citekey>
-    <bcf:citekey order="3" intorder="1">huisken_optical_2004</bcf:citekey>
-    <bcf:citekey order="4" intorder="1">noauthor_zeiss_nodate</bcf:citekey>
-    <bcf:citekey order="5" intorder="1">noauthor_zeiss_nodate</bcf:citekey>
-    <bcf:citekey order="6" intorder="1">leggio_morphonet_2019</bcf:citekey>
-    <bcf:citekey order="7" intorder="1">bookstein_landmark_1997</bcf:citekey>
-    <bcf:citekey order="8" intorder="1">ref_scikit</bcf:citekey>
-    <bcf:citekey order="9" intorder="1">Propriete ajoutee en faisant le rapport de axis_major_length et axis_minor_length</bcf:citekey>
-    <bcf:citekey order="10" intorder="1">hotelling_analysis_nodate</bcf:citekey>
-    <bcf:citekey order="11" intorder="1">mcinnes_umap_2020</bcf:citekey>
-    <bcf:citekey order="12" intorder="1">van_der_maaten_visualizing_2008</bcf:citekey>
-    <bcf:citekey order="13" intorder="1">scikit-learn</bcf:citekey>
-    <bcf:citekey order="14" intorder="1">https://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.MinMaxScaler.html</bcf:citekey>
-    <bcf:citekey order="15" intorder="1">Patrick2010</bcf:citekey>
-    <bcf:citekey order="16" intorder="1">kernel de la PCA sur l&apos;ensemble des embryons au stade 112 cellules</bcf:citekey>
-    <bcf:citekey order="17" intorder="1">Rousseeuw1987</bcf:citekey>
-    <bcf:citekey order="18" intorder="1">noauthor_zeiss_nodate</bcf:citekey>
-    <bcf:citekey order="19" intorder="1">noauthor_zeiss_nodate</bcf:citekey>
-    <bcf:citekey order="20" intorder="1">graner2008</bcf:citekey>
-    <bcf:citekey order="21" intorder="1">noauthor_zeiss_nodate</bcf:citekey>
-    <bcf:citekey order="22" intorder="1">noauthor_zeiss_nodate</bcf:citekey>
-    <bcf:citekey order="23" intorder="1">graner2008</bcf:citekey>
-    <bcf:citekey order="24" intorder="1">noauthor_zeiss_nodate</bcf:citekey>
-    <bcf:citekey order="25" intorder="1">noauthor_zeiss_nodate</bcf:citekey>
-    <bcf:citekey order="26" intorder="1">science</bcf:citekey>
-    <bcf:citekey order="27" intorder="1">noauthor_zeiss_nodate</bcf:citekey>
-    <bcf:citekey order="28" intorder="1">noauthor_zeiss_nodate</bcf:citekey>
-    <bcf:citekey order="29" intorder="1">noauthor_zeiss_nodate</bcf:citekey>
-    <bcf:citekey order="30" intorder="1">noauthor_zeiss_nodate</bcf:citekey>
-    <bcf:citekey order="31" intorder="1">noauthor_zeiss_nodate</bcf:citekey>
-    <bcf:citekey order="32" intorder="1">noauthor_zeiss_nodate</bcf:citekey>
-    <bcf:citekey order="33" intorder="1">noauthor_zeiss_nodate</bcf:citekey>
-    <bcf:citekey order="34" intorder="1">noauthor_zeiss_nodate</bcf:citekey>
-  </bcf:section>
-  <!-- SORTING TEMPLATES -->
-  <bcf:sortingtemplate name="none">
-    <bcf:sort order="1">
-      <bcf:sortitem order="1">citeorder</bcf:sortitem>
-    </bcf:sort>
-    <bcf:sort order="2">
-      <bcf:sortitem order="1">intciteorder</bcf:sortitem>
-    </bcf:sort>
-  </bcf:sortingtemplate>
-  <!-- DATALISTS -->
-  <bcf:datalist section="0"
-                name="none/global//global/global"
-                type="entry"
-                sortingtemplatename="none"
-                sortingnamekeytemplatename="global"
-                labelprefix=""
-                uniquenametemplatename="global"
-                labelalphanametemplatename="global">
-  </bcf:datalist>
-</bcf:controlfile>
+    <bcf:citekey order="2" intorder="1">lecuit2007cell</bcf:citekey>
+    <bcf:citekey order="2" intorder="2">heisenberg2013forces</bcf:citekey>
+    <bcf:citekey order="3" intorder="1">guignard_contact_2020</bcf:citekey>
+    

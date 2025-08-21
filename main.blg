@@ -1,25 +1,27 @@
 [0] Config.pm:307> INFO - This is Biber 2.19
 [0] Config.pm:310> INFO - Logfile is 'main.blg'
-[43] biber-darwin:340> INFO - === Wed Aug 20, 2025, 16:22:57
-[53] Biber.pm:419> INFO - Reading 'main.bcf'
-[101] Biber.pm:979> INFO - Found 18 citekeys in bib section 0
-[109] Biber.pm:4419> INFO - Processing section 0
-[115] Biber.pm:4610> INFO - Looking for bibtex file 'library.bib' for section 0
-[117] bibtex.pm:1713> INFO - LaTeX decoding ...
-[132] bibtex.pm:1519> INFO - Found BibTeX data source 'library.bib'
-[179] UCollate.pm:68> INFO - Overriding locale 'fr-FR' defaults 'variable = shifted' with 'variable = non-ignorable'
-[180] UCollate.pm:68> INFO - Overriding locale 'fr-FR' defaults 'normalization = NFD' with 'normalization = prenormalized'
-[180] Biber.pm:4239> INFO - Sorting list 'none/global//global/global' of type 'entry' with template 'none' and locale 'fr-FR'
-[180] Biber.pm:4245> INFO - No sort tailoring available for locale 'fr-FR'
-[186] bbl.pm:660> INFO - Writing 'main.bbl' with encoding 'UTF-8'
-[193] bbl.pm:763> INFO - Output to main.bbl
-[193] Biber.pm:131> WARN - I didn't find a database entry for 'ref_scikit' (section 0)
-[193] Biber.pm:131> WARN - I didn't find a database entry for 'Propriete ajoutee en faisant le rapport de axis_major_length et axis_minor_length' (section 0)
-[193] Biber.pm:131> WARN - I didn't find a database entry for 'scikit-learn' (section 0)
-[193] Biber.pm:131> WARN - I didn't find a database entry for 'https://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.MinMaxScaler.html' (section 0)
-[193] Biber.pm:131> WARN - I didn't find a database entry for 'Patrick2010' (section 0)
-[193] Biber.pm:131> WARN - I didn't find a database entry for 'kernel de la PCA sur l'ensemble des embryons au stade 112 cellules' (section 0)
-[193] Biber.pm:131> WARN - I didn't find a database entry for 'Rousseeuw1987' (section 0)
-[193] Biber.pm:131> WARN - I didn't find a database entry for 'graner2008' (section 0)
-[193] Biber.pm:131> WARN - I didn't find a database entry for 'science' (section 0)
-[193] Biber.pm:133> INFO - WARNINGS: 9
+[45] biber-darwin:340> INFO - === Thu Aug 21, 2025, 17:27:47
+[55] Biber.pm:419> INFO - Reading 'main.bcf'
+[102] Biber.pm:979> INFO - Found 20 citekeys in bib section 0
+[110] Biber.pm:4419> INFO - Processing section 0
+[116] Biber.pm:4610> INFO - Looking for bibtex file 'library.bib' for section 0
+[118] bibtex.pm:1713> INFO - LaTeX decoding ...
+[135] bibtex.pm:1519> INFO - Found BibTeX data source 'library.bib'
+[184] UCollate.pm:68> INFO - Overriding locale 'fr-FR' defaults 'normalization = NFD' with 'normalization = prenormalized'
+[184] UCollate.pm:68> INFO - Overriding locale 'fr-FR' defaults 'variable = shifted' with 'variable = non-ignorable'
+[184] Biber.pm:4239> INFO - Sorting list 'none/global//global/global' of type 'entry' with template 'none' and locale 'fr-FR'
+[184] Biber.pm:4245> INFO - No sort tailoring available for locale 'fr-FR'
+[191] bbl.pm:660> INFO - Writing 'main.bbl' with encoding 'UTF-8'
+[197] bbl.pm:763> INFO - Output to main.bbl
+[198] Biber.pm:131> WARN - I didn't find a database entry for 'lecuit2007cell' (section 0)
+[198] Biber.pm:131> WARN - I didn't find a database entry for 'heisenberg2013forces' (section 0)
+[198] Biber.pm:131> WARN - I didn't find a database entry for 'ref_scikit' (section 0)
+[198] Biber.pm:131> WARN - I didn't find a database entry for 'Propriete ajoutee en faisant le rapport de axis_major_length et axis_minor_length' (section 0)
+[198] Biber.pm:131> WARN - I didn't find a database entry for 'scikit-learn' (section 0)
+[198] Biber.pm:131> WARN - I didn't find a database entry for 'https://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.MinMaxScaler.html' (section 0)
+[198] Biber.pm:131> WARN - I didn't find a database entry for 'Patrick2010' (section 0)
+[198] Biber.pm:131> WARN - I didn't find a database entry for 'Rousseeuw1987' (section 0)
+[198] Biber.pm:131> WARN - I didn't find a database entry for 'graner' (section 0)
+[198] Biber.pm:131> WARN - I didn't find a database entry for 'graner2008' (section 0)
+[198] Biber.pm:131> WARN - I didn't find a database entry for 'science' (section 0)
+[198] Biber.pm:133> INFO - WARNINGS: 11

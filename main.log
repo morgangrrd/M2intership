@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2024) (preloaded format=pdflatex 2024.7.13)  20 AUG 2025 16:23
+This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2024) (preloaded format=pdflatex 2024.7.13)  21 AUG 2025 17:27
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -529,7 +529,7 @@ Package biblatex Info: ... file 'blx-dm.def' found.
 File: blx-dm.def 2023/03/05 v3.19 biblatex localization (PK/MW)
 )
 Package biblatex Info: Trying to load biblatex style data model...
-Package biblatex Info: ... file 'science.dbx' not found.
+Package biblatex Info: ... file 'numeric.dbx' not found.
 Package biblatex Info: Trying to load biblatex custom data model...
 Package biblatex Info: ... file 'biblatex-dm.cfg' not found.
 \c@afterword=\count376
@@ -637,14 +637,6 @@ File: biblatex.def 2023/03/05 v3.19 biblatex compatibility (PK/MW)
 \biburllcskip=\muskip21
 \c@smartand=\count452
 )
-Package biblatex Info: Trying to load bibliography style 'science'...
-Package biblatex Info: ... file 'science.bbx' found.
- (/usr/local/texlive/2024/texmf-dist/tex/latex/biblatex-science/science.bbx
-File: science.bbx 2018/10/18 v1.2 biblatex bibliography style
-Package biblatex Info: Trying to load bibliography style 'numeric-comp'...
-Package biblatex Info: ... file 'numeric-comp.bbx' found.
- (/usr/local/texlive/2024/texmf-dist/tex/latex/biblatex/bbx/numeric-comp.bbx
-File: numeric-comp.bbx 2023/03/05 v3.19 biblatex bibliography style (PK/MW)
 Package biblatex Info: Trying to load bibliography style 'numeric'...
 Package biblatex Info: ... file 'numeric.bbx' found.
  (/usr/local/texlive/2024/texmf-dist/tex/latex/biblatex/bbx/numeric.bbx
@@ -655,19 +647,11 @@ Package biblatex Info: ... file 'standard.bbx' found.
 File: standard.bbx 2023/03/05 v3.19 biblatex bibliography style (PK/MW)
 \c@bbx:relatedcount=\count453
 \c@bbx:relatedtotal=\count454
-))))
-Package biblatex Info: Trying to load citation style 'science'...
-Package biblatex Info: ... file 'science.cbx' found.
- (/usr/local/texlive/2024/texmf-dist/tex/latex/biblatex-science/science.cbx
-File: science.cbx 2018/10/18 v1.2 biblatex citation style
-Package biblatex Info: Trying to load citation style 'numeric-comp'...
-Package biblatex Info: ... file 'numeric-comp.cbx' found.
- (/usr/local/texlive/2024/texmf-dist/tex/latex/biblatex/cbx/numeric-comp.cbx
-File: numeric-comp.cbx 2023/03/05 v3.19 biblatex citation style (PK/MW)
-\c@cbx@tempcnta=\count455
-\c@cbx@tempcntb=\count456
-\c@cbx@tempcntc=\count457
-\c@cbx@tempcntd=\count458
+))
+Package biblatex Info: Trying to load citation style 'numeric'...
+Package biblatex Info: ... file 'numeric.cbx' found.
+ (/usr/local/texlive/2024/texmf-dist/tex/latex/biblatex/cbx/numeric.cbx
+File: numeric.cbx 2023/03/05 v3.19 biblatex citation style (PK/MW)
 Package biblatex Info: Redefining '\cite'.
 Package biblatex Info: Redefining '\parencite'.
 Package biblatex Info: Redefining '\footcite'.
@@ -679,7 +663,7 @@ Package biblatex Info: Redefining '\textcites'.
 Package biblatex Info: Redefining '\cites'.
 Package biblatex Info: Redefining '\parencites'.
 Package biblatex Info: Redefining '\smartcites'.
-))
+)
 Package biblatex Info: Trying to load configuration file...
 Package biblatex Info: ... file 'biblatex.cfg' found.
  (/usr/local/texlive/2024/texmf-dist/tex/latex/biblatex/biblatex.cfg
@@ -691,7 +675,7 @@ Package biblatex Info: Document encoding is UTF8 ....
 Package: expl3 2024-02-20 L3 programming layer (loader) 
  (/usr/local/texlive/2024/texmf-dist/tex/latex/l3backend/l3backend-pdftex.def
 File: l3backend-pdftex.def 2024-02-20 L3 backend support: PDF output (pdfTeX)
-\l__color_backend_stack_int=\count459
+\l__color_backend_stack_int=\count455
 \l__pdf_internal_box=\box104
 ))
 Package biblatex Info: ... and expl3
@@ -702,7 +686,9 @@ Package biblatex Info: ... and expl3
 Package: xparse 2024-02-18 L3 Experimental document command parser
 )
 Package: blx-case-expl3 2023/03/05 v3.19 expl3 case changing code for biblatex
-)) (/usr/local/texlive/2024/texmf-dist/tex/latex/pgf/frontendlayer/tikz.sty (/usr/local/texlive/2024/texmf-dist/tex/latex/pgf/basiclayer/pgf.sty (/usr/local/texlive/2024/texmf-dist/tex/latex/pgf/utilities/pgfrcs.sty (/usr/local/texlive/2024/texmf-dist/tex/generic/pgf/utilities/pgfutil-common.tex
+))
+Package biblatex Info: Redefining '\cite' on input line 30.
+ (/usr/local/texlive/2024/texmf-dist/tex/latex/pgf/frontendlayer/tikz.sty (/usr/local/texlive/2024/texmf-dist/tex/latex/pgf/basiclayer/pgf.sty (/usr/local/texlive/2024/texmf-dist/tex/latex/pgf/utilities/pgfrcs.sty (/usr/local/texlive/2024/texmf-dist/tex/generic/pgf/utilities/pgfutil-common.tex
 \pgfutil@everybye=\toks30
 \pgfutil@tempdima=\dimen197
 \pgfutil@tempdimb=\dimen198
@@ -732,14 +718,14 @@ Package: pgfsys 2023-01-15 v3.1.10 (3.1.10)
 \pgf@yd=\dimen264
 \w@pgf@writea=\write4
 \r@pgf@reada=\read4
-\c@pgf@counta=\count460
-\c@pgf@countb=\count461
-\c@pgf@countc=\count462
-\c@pgf@countd=\count463
+\c@pgf@counta=\count456
+\c@pgf@countb=\count457
+\c@pgf@countc=\count458
+\c@pgf@countd=\count459
 \t@pgf@toka=\toks34
 \t@pgf@tokb=\toks35
 \t@pgf@tokc=\toks36
-\pgf@sys@id@count=\count464
+\pgf@sys@id@count=\count460
  (/usr/local/texlive/2024/texmf-dist/tex/generic/pgf/systemlayer/pgf.cfg
 File: pgf.cfg 2023-01-15 v3.1.10 (3.1.10)
 )
@@ -750,21 +736,21 @@ File: pgfsys-pdftex.def 2023-01-15 v3.1.10 (3.1.10)
 File: pgfsys-common-pdf.def 2023-01-15 v3.1.10 (3.1.10)
 ))) (/usr/local/texlive/2024/texmf-dist/tex/generic/pgf/systemlayer/pgfsyssoftpath.code.tex
 File: pgfsyssoftpath.code.tex 2023-01-15 v3.1.10 (3.1.10)
-\pgfsyssoftpath@smallbuffer@items=\count465
-\pgfsyssoftpath@bigbuffer@items=\count466
+\pgfsyssoftpath@smallbuffer@items=\count461
+\pgfsyssoftpath@bigbuffer@items=\count462
 ) (/usr/local/texlive/2024/texmf-dist/tex/generic/pgf/systemlayer/pgfsysprotocol.code.tex
 File: pgfsysprotocol.code.tex 2023-01-15 v3.1.10 (3.1.10)
 )) (/usr/local/texlive/2024/texmf-dist/tex/generic/pgf/basiclayer/pgfcore.code.tex
 Package: pgfcore 2023-01-15 v3.1.10 (3.1.10)
  (/usr/local/texlive/2024/texmf-dist/tex/generic/pgf/math/pgfmath.code.tex (/usr/local/texlive/2024/texmf-dist/tex/generic/pgf/math/pgfmathutil.code.tex) (/usr/local/texlive/2024/texmf-dist/tex/generic/pgf/math/pgfmathparser.code.tex
 \pgfmath@dimen=\dimen265
-\pgfmath@count=\count467
+\pgfmath@count=\count463
 \pgfmath@box=\box106
 \pgfmath@toks=\toks37
 \pgfmath@stack@operand=\toks38
 \pgfmath@stack@operation=\toks39
 ) (/usr/local/texlive/2024/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.code.tex) (/usr/local/texlive/2024/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.basic.code.tex) (/usr/local/texlive/2024/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.trigonometric.code.tex) (/usr/local/texlive/2024/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.random.code.tex) (/usr/local/texlive/2024/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.comparison.code.tex) (/usr/local/texlive/2024/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.base.code.tex) (/usr/local/texlive/2024/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.round.code.tex) (/usr/local/texlive/2024/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.misc.code.tex) (/usr/local/texlive/2024/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.integerarithmetics.code.tex) (/usr/local/texlive/2024/texmf-dist/tex/generic/pgf/math/pgfmathcalc.code.tex) (/usr/local/texlive/2024/texmf-dist/tex/generic/pgf/math/pgfmathfloat.code.tex
-\c@pgfmathroundto@lastzeros=\count468
+\c@pgfmathroundto@lastzeros=\count464
 )) (/usr/local/texlive/2024/texmf-dist/tex/generic/pgf/math/pgfint.code.tex) (/usr/local/texlive/2024/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepoints.code.tex
 File: pgfcorepoints.code.tex 2023-01-15 v3.1.10 (3.1.10)
 \pgf@picminx=\dimen266
@@ -794,7 +780,7 @@ File: pgfcorescopes.code.tex 2023-01-15 v3.1.10 (3.1.10)
 \pgfpic=\box107
 \pgf@hbox=\box108
 \pgf@layerbox@main=\box109
-\pgf@picture@serial@count=\count469
+\pgf@picture@serial@count=\count465
 ) (/usr/local/texlive/2024/texmf-dist/tex/generic/pgf/basiclayer/pgfcoregraphicstate.code.tex
 File: pgfcoregraphicstate.code.tex 2023-01-15 v3.1.10 (3.1.10)
 \pgflinewidth=\dimen284
@@ -815,8 +801,8 @@ File: pgfcorearrows.code.tex 2023-01-15 v3.1.10 (3.1.10)
 ) (/usr/local/texlive/2024/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreshade.code.tex
 File: pgfcoreshade.code.tex 2023-01-15 v3.1.10 (3.1.10)
 \pgf@max=\dimen289
-\pgf@sys@shading@range@num=\count470
-\pgf@shadingcount=\count471
+\pgf@sys@shading@range@num=\count466
+\pgf@shadingcount=\count467
 ) (/usr/local/texlive/2024/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreimage.code.tex
 File: pgfcoreimage.code.tex 2023-01-15 v3.1.10 (3.1.10)
 ) (/usr/local/texlive/2024/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreexternal.code.tex
@@ -851,7 +837,7 @@ Package: pgffor 2023-01-15 v3.1.10 (3.1.10)
 Package: tikz 2023-01-15 v3.1.10 (3.1.10)
  (/usr/local/texlive/2024/texmf-dist/tex/generic/pgf/libraries/pgflibraryplothandlers.code.tex
 File: pgflibraryplothandlers.code.tex 2023-01-15 v3.1.10 (3.1.10)
-\pgf@plot@mark@count=\count472
+\pgf@plot@mark@count=\count468
 \pgfplotmarksize=\dimen294
 )
 \tikz@lastx=\dimen295
@@ -866,17 +852,17 @@ File: pgflibraryplothandlers.code.tex 2023-01-15 v3.1.10 (3.1.10)
 \tikz@figbox@bg=\box113
 \tikz@tempbox=\box114
 \tikz@tempbox@bg=\box115
-\tikztreelevel=\count473
-\tikznumberofchildren=\count474
-\tikznumberofcurrentchild=\count475
-\tikz@fig@count=\count476
+\tikztreelevel=\count469
+\tikznumberofchildren=\count470
+\tikznumberofcurrentchild=\count471
+\tikz@fig@count=\count472
  (/usr/local/texlive/2024/texmf-dist/tex/generic/pgf/modules/pgfmodulematrix.code.tex
 File: pgfmodulematrix.code.tex 2023-01-15 v3.1.10 (3.1.10)
-\pgfmatrixcurrentrow=\count477
-\pgfmatrixcurrentcolumn=\count478
-\pgf@matrix@numberofcolumns=\count479
+\pgfmatrixcurrentrow=\count473
+\pgfmatrixcurrentcolumn=\count474
+\pgf@matrix@numberofcolumns=\count475
 )
-\tikz@expandcount=\count480
+\tikz@expandcount=\count476
  (/usr/local/texlive/2024/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibrarytopaths.code.tex
 File: tikzlibrarytopaths.code.tex 2023-01-15 v3.1.10 (3.1.10)
 ))) (/usr/local/texlive/2024/texmf-dist/tex/latex/tkz-tab/tkz-tab.sty
@@ -887,7 +873,7 @@ Package: xkeyval 2022/06/16 v2.9 package option processing (HA)
 \XKV@toks=\toks42
 \XKV@tempa@toks=\toks43
 )
-\XKV@depth=\count481
+\XKV@depth=\count477
 File: xkeyval.tex 2014/12/03 v2.7a key=value parser (HA)
 )) (/usr/local/texlive/2024/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibraryarrows.code.tex
 File: tikzlibraryarrows.code.tex 2023-01-15 v3.1.10 (3.1.10)
@@ -901,29 +887,29 @@ File: pgflibrarypatterns.code.tex 2023-01-15 v3.1.10 (3.1.10)
 ))
 \tkz@XF=\dimen304
 \tkz@YF=\dimen305
-\c@tkz@cnt@line=\count482
-\c@tkz@cnt@lg=\count483
-\c@tkz@cnt@cl=\count484
-\c@tkz@cnt@pred=\count485
-\c@tkz@cnt@temp=\count486
-\c@tkz@cnt@arrow=\count487
-\c@tkz@cnt@zone=\count488
-\c@tkz@cnt@lgnext=\count489
-\c@tkz@cnt@clnext=\count490
-\c@tkz@cnt@pair=\count491
-\c@tkz@cnt@impair=\count492
-\c@tkz@cnt@aw=\count493
+\c@tkz@cnt@line=\count478
+\c@tkz@cnt@lg=\count479
+\c@tkz@cnt@cl=\count480
+\c@tkz@cnt@pred=\count481
+\c@tkz@cnt@temp=\count482
+\c@tkz@cnt@arrow=\count483
+\c@tkz@cnt@zone=\count484
+\c@tkz@cnt@lgnext=\count485
+\c@tkz@cnt@clnext=\count486
+\c@tkz@cnt@pair=\count487
+\c@tkz@cnt@impair=\count488
+\c@tkz@cnt@aw=\count489
 ) (/usr/local/texlive/2024/texmf-dist/tex/latex/lastpage/lastpage.sty
 Package: lastpage 2023/10/14 v2.0e lastpage: 2.09 or 2e? (HMM)
  (/usr/local/texlive/2024/texmf-dist/tex/latex/lastpage/lastpage2e.sty
 Package: lastpage2e 2023/10/14 v2.0e Decide which 2e lastpage version to use (HMM)
  (/usr/local/texlive/2024/texmf-dist/tex/latex/lastpage/lastpagemodern.sty
 Package: lastpagemodern 2023-10-14 v2.0e Refers to last page's name (HMM; JPG)
-\c@lastpagecount=\count494
+\c@lastpagecount=\count490
 ) 
 )) (/usr/local/texlive/2024/texmf-dist/tex/latex/float/float.sty
 Package: float 2001/11/08 v1.3d Float enhancements (AL)
-\c@float@type=\count495
+\c@float@type=\count491
 \float@exts=\toks44
 \float@box=\box116
 \@float@everytoks=\toks45
@@ -942,20 +928,20 @@ Package: array 2023/10/16 v2.5g Tabular extension package (FMi)
 )
 \everycr=\toks47
 \minrowclearance=\skip95
-\rownum=\count496
+\rownum=\count492
 )
 
 Package biblatex Warning: 'babel/polyglossia' detected but 'csquotes' missing.
 (biblatex)                Loading 'csquotes' recommended.
 
-\@quotelevel=\count497
-\@quotereset=\count498
+\@quotelevel=\count493
+\@quotereset=\count494
 (./main.aux
 
-LaTeX Warning: Label `tab:silhouette_scores' multiply defined.
-
-
 LaTeX Warning: Label `fig:light_sheet' multiply defined.
+
+
+LaTeX Warning: Label `tab:silhouette_scores' multiply defined.
 
 
 LaTeX Warning: Label `fig:light_sheet' multiply defined.
@@ -987,32 +973,32 @@ LaTeX Warning: Label `fig:annexe' multiply defined.
 )
 \openout1 = `main.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 63.
-LaTeX Font Info:    ... okay on input line 63.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 63.
-LaTeX Font Info:    ... okay on input line 63.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 63.
-LaTeX Font Info:    ... okay on input line 63.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 63.
-LaTeX Font Info:    ... okay on input line 63.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 63.
-LaTeX Font Info:    ... okay on input line 63.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 63.
-LaTeX Font Info:    ... okay on input line 63.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 63.
-LaTeX Font Info:    ... okay on input line 63.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 63.
-LaTeX Font Info:    ... okay on input line 63.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 63.
-LaTeX Font Info:    ... okay on input line 63.
-LaTeX Info: Redefining \degres on input line 63.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 73.
+LaTeX Font Info:    ... okay on input line 73.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 73.
+LaTeX Font Info:    ... okay on input line 73.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 73.
+LaTeX Font Info:    ... okay on input line 73.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 73.
+LaTeX Font Info:    ... okay on input line 73.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 73.
+LaTeX Font Info:    ... okay on input line 73.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 73.
+LaTeX Font Info:    ... okay on input line 73.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 73.
+LaTeX Font Info:    ... okay on input line 73.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 73.
+LaTeX Font Info:    ... okay on input line 73.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 73.
+LaTeX Font Info:    ... okay on input line 73.
+LaTeX Info: Redefining \degres on input line 73.
 Package french.ldf Info: Setting StandardItemizeEnv=true for
 (french.ldf)             compatibility with enumitem package,
-(french.ldf)             reported on input line 63.
+(french.ldf)             reported on input line 73.
 Package french.ldf Info: Setting StandardEnumerateEnv=true for
 (french.ldf)             compatibility with enumitem package,
-(french.ldf)             reported on input line 63.
-LaTeX Info: Redefining \up on input line 63.
+(french.ldf)             reported on input line 73.
+LaTeX Info: Redefining \up on input line 73.
 
 *geometry* driver: auto-detecting
 *geometry* detected driver: pdftex
@@ -1048,23 +1034,23 @@ LaTeX Info: Redefining \up on input line 63.
 * \@reversemarginfalse
 * (1in=72.27pt=25.4mm, 1cm=28.453pt)
 
-Package hyperref Info: Link coloring OFF on input line 63.
+Package hyperref Info: Link coloring OFF on input line 73.
 (./main.out) (./main.out)
 \@outlinefile=\write5
 \openout5 = `main.out'.
 
  (/usr/local/texlive/2024/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
 [Loading MPS to PDF converter (version 2006.09.02).]
-\scratchcounter=\count499
+\scratchcounter=\count495
 \scratchdimen=\dimen308
 \scratchbox=\box120
-\nofMPsegments=\count500
-\nofMParguments=\count501
+\nofMPsegments=\count496
+\nofMParguments=\count497
 \everyMPshowfont=\toks48
-\MPscratchCnt=\count502
+\MPscratchCnt=\count498
 \MPscratchDim=\dimen309
-\MPnumerator=\count503
-\makeMPintoPDFobject=\count504
+\MPnumerator=\count499
+\makeMPintoPDFobject=\count500
 \everyMPtoPDFconversion=\toks49
 ) (/usr/local/texlive/2024/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty
 Package: epstopdf-base 2020-01-24 v2.11 Base part for package epstopdf
@@ -1080,15 +1066,15 @@ Package caption Info: changepage package is loaded.
 Package caption Info: float package is loaded.
 Package caption Info: listings package is loaded.
 Package caption Info: End \AtBeginDocument code.
-\c@lstlisting=\count505
-LaTeX Info: Redefining \celsius on input line 63.
-Package gensymb Info: Faking symbols for \degree and \celsius on input line 63.
+\c@lstlisting=\count501
+LaTeX Info: Redefining \celsius on input line 73.
+Package gensymb Info: Faking symbols for \degree and \celsius on input line 73.
 
 
 Package gensymb Warning: Not defining \perthousand.
 
-LaTeX Info: Redefining \ohm on input line 63.
-Package gensymb Info: Using \Omega for \ohm on input line 63.
+LaTeX Info: Redefining \ohm on input line 73.
+Package gensymb Info: Using \Omega for \ohm on input line 73.
 
 Package gensymb Warning: Not defining \micro.
 
@@ -1129,7 +1115,21 @@ Package biblatex Warning: The following entry could not be found
 
 Package biblatex Warning: The following entry could not be found
 (biblatex)                in the database:
+(biblatex)                graner
+(biblatex)                Please verify the spelling and rerun
+(biblatex)                LaTeX afterwards.
+
+
+Package biblatex Warning: The following entry could not be found
+(biblatex)                in the database:
 (biblatex)                graner2008
+(biblatex)                Please verify the spelling and rerun
+(biblatex)                LaTeX afterwards.
+
+
+Package biblatex Warning: The following entry could not be found
+(biblatex)                in the database:
+(biblatex)                heisenberg2013forces
 (biblatex)                Please verify the spelling and rerun
 (biblatex)                LaTeX afterwards.
 
@@ -1143,7 +1143,7 @@ Package biblatex Warning: The following entry could not be found
 
 Package biblatex Warning: The following entry could not be found
 (biblatex)                in the database:
-(biblatex)                kernel de la PCA sur l'ensemble des embryons au stade 112 cellules
+(biblatex)                lecuit2007cell
 (biblatex)                Please verify the spelling and rerun
 (biblatex)                LaTeX afterwards.
 
@@ -1169,14 +1169,14 @@ Package biblatex Warning: The following entry could not be found
 (biblatex)                LaTeX afterwards.
 
 )
-Package biblatex Info: Reference section=0 on input line 63.
-Package biblatex Info: Reference segment=0 on input line 63.
+Package biblatex Info: Reference section=0 on input line 73.
+Package biblatex Info: Reference segment=0 on input line 73.
  (./sections/PageTitre.tex
 
 Package hyperref Warning: Option `colorlinks' has already been used,
 (hyperref)                setting the option has no effect on input line 48.
 
-<logo/logo_um_2022_rouge_RVB-1.png, id=135, 194.6472pt x 71.0655pt>
+<logo/logo_um_2022_rouge_RVB-1.png, id=139, 194.6472pt x 71.0655pt>
 File: logo/logo_um_2022_rouge_RVB-1.png Graphic file (type png)
 <use logo/logo_um_2022_rouge_RVB-1.png>
 Package pdftex.def Info: logo/logo_um_2022_rouge_RVB-1.png  used on input line 55.
@@ -1189,7 +1189,7 @@ LaTeX Font Info:    Trying to load font information for U+msb on input line 57.
  (/usr/local/texlive/2024/texmf-dist/tex/latex/amsfonts/umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 )
-<logo/lirmm.png, id=137, 206.6922pt x 253.4268pt>
+<logo/lirmm.png, id=141, 206.6922pt x 253.4268pt>
 File: logo/lirmm.png Graphic file (type png)
 <use logo/lirmm.png>
 Package pdftex.def Info: logo/lirmm.png  used on input line 60.
@@ -1204,348 +1204,11 @@ Underfull \hbox (badness 10000) in paragraph at lines 53--63
 
  []
 
-<logo/embryo.png, id=138, 586.19pt x 411.5375pt>
+<logo/embryo.png, id=142, 586.19pt x 411.5375pt>
 File: logo/embryo.png Graphic file (type png)
 <use logo/embryo.png>
 Package pdftex.def Info: logo/embryo.png  used on input line 78.
 (pdftex.def)             Requested size: 338.58632pt x 237.70602pt.
 [1
 
-{/usr/local/texlive/2024/texmf-var/fonts/map/pdftex/updmap/pdftex.map}{/usr/local/texlive/2024/texmf-dist/fonts/enc/dvips/cm-super/cm-super-t1.enc} <./logo/logo_um_2022_rouge_RVB-1.png> <./logo/lirmm.png> <./logo/embryo.png>])
-pdfTeX warning (ext4): destination with the same identifier (name{page.1}) has been already used, duplicate ignored
-<to be read again> 
-                   \relax 
-l.69 \newpage
-              [1] (./sections/Remerciements.tex) [2] (./main.toc)
-\tf@toc=\write6
-\openout6 = `main.toc'.
-
- [3] [4] (./sections/Introduction.tex
-Underfull \hbox (badness 10000) in paragraph at lines 8--10
-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 15--16
-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 19--20
-
- []
-
-)
-pdfTeX warning (ext4): destination with the same identifier (name{page.1}) has been already used, duplicate ignored
-<to be read again> 
-                   \relax 
-l.89 \newpage
-              [1] (./sections/Corps.tex
-<images/pokedex1.png, id=210, 666.49pt x 709.65125pt>
-File: images/pokedex1.png Graphic file (type png)
-<use images/pokedex1.png>
-Package pdftex.def Info: images/pokedex1.png  used on input line 61.
-(pdftex.def)             Requested size: 483.69687pt x 515.0308pt.
-
-pdfTeX warning (ext4): destination with the same identifier (name{page.2}) has been already used, duplicate ignored
-<to be read again> 
-                   \relax 
-l.84 
-      [2]
-<images/pokedex2.png, id=216, 665.48625pt x 712.6625pt>
-File: images/pokedex2.png Graphic file (type png)
-<use images/pokedex2.png>
-Package pdftex.def Info: images/pokedex2.png  used on input line 119.
-(pdftex.def)             Requested size: 483.69687pt x 517.98831pt.
-
-pdfTeX warning (ext4): destination with the same identifier (name{page.3}) has been already used, duplicate ignored
-<to be read again> 
-                   \relax 
-l.142 
-       [3 <./images/pokedex1.png>]
-pdfTeX warning (ext4): destination with the same identifier (name{page.4}) has been already used, duplicate ignored
-<to be read again> 
-                   \relax 
-l.149 C
-       hez l'ascidie, la carte des types cellulaires est particuliÃ¨rement b... [4 <./images/pokedex2.png>]
-Underfull \hbox (badness 10000) in paragraph at lines 166--167
-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 168--169
-
- []
-
-<images/lightsheet.png, id=230, 868.24374pt x 563.10374pt>
-File: images/lightsheet.png Graphic file (type png)
-<use images/lightsheet.png>
-Package pdftex.def Info: images/lightsheet.png  used on input line 172.
-(pdftex.def)             Requested size: 386.95897pt x 250.96274pt.
-[5 <./images/lightsheet.png>]
-<images/morphonet.png, id=243, 981.6675pt x 784.9325pt>
-File: images/morphonet.png Graphic file (type png)
-<use images/morphonet.png>
-Package pdftex.def Info: images/morphonet.png  used on input line 195.
-(pdftex.def)             Requested size: 386.95897pt x 309.40416pt.
- [6 <./images/morphonet.png>]
-Underfull \hbox (badness 10000) in paragraph at lines 227--228
-
- []
-
-LaTeX Font Info:    Trying to load font information for T1+cmtt on input line 229.
-(/usr/local/texlive/2024/texmf-dist/tex/latex/base/t1cmtt.fd
-File: t1cmtt.fd 2023/04/13 v2.5m Standard LaTeX font definitions
-)
-
-LaTeX Warning: Citation 'ref_scikit' on page 7 undefined on input line 229.
-
-
-Overfull \hbox (11.46945pt too wide) in paragraph at lines 242--243
-[]\T1/cmtt/m/n/10 Valeurs propres du tenseur d'inertie (inertia_tensor_eigvals) \T1/cmr/m/n/10 : va-leurs propres du ten-seur d'iner-
- []
-
-
-LaTeX Warning: Citation 'Propriete ajoutee en faisant le rapport de axis_major_length et axis_minor_length' on page 7 undefined on input line 243.
-
-[7]
-Underfull \hbox (badness 10000) in paragraph at lines 255--256
-
- []
-
-
-LaTeX Warning: Citation '' on page 8 undefined on input line 257.
-
-
-Overfull \hbox (3.5186pt too wide) in paragraph at lines 257--258
-\T1/cmr/m/n/10 plu-sieurs groupes in-dé-pen-dants, sans sup-po-ser la nor-ma-lité ni l'ho-mo-gé-néité des va-riances ([]).
- []
-
-
-Overfull \hbox (54.43314pt too wide) in paragraph at lines 259--260
-[]\T1/cmr/m/n/10 Dans notre ana-lyse, ce test a été ap-pli-qué à chaque pro-priété mor-pho-lo-gique. Il en res-sort que \T1/cmtt/m/n/10 equivalent_diameter_area
- []
-
-[8]
-
-LaTeX Warning: Citation 'scikit-learn' on page 9 undefined on input line 357.
-
-
-LaTeX Warning: Citation 'https://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.MinMaxScaler.html' on page 9 undefined on input line 359.
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 372--373
-
- []
-
-
-LaTeX Warning: Citation 'Patrick2010' on page 9 undefined on input line 384.
-
-[9]
-
-LaTeX Warning: Citation 'kernel de la PCA sur l'ensemble des embryons au stade 112 cellules' on page 10 undefined on input line 389.
-
-<images/PCA2Dnofate.png, id=287, 766.865pt x 281.05pt>
-File: images/PCA2Dnofate.png Graphic file (type png)
-<use images/PCA2Dnofate.png>
-Package pdftex.def Info: images/PCA2Dnofate.png  used on input line 395.
-(pdftex.def)             Requested size: 483.69687pt x 177.27255pt.
-[10 <./images/PCA2Dnofate.png>]
-
-LaTeX Warning: Citation 'Rousseeuw1987' on page 11 undefined on input line 498.
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 500--501
-
- []
-
-<images/matrice112nofate.png, id=296, 823.1553pt x 714.7503pt>
-File: images/matrice112nofate.png Graphic file (type png)
-<use images/matrice112nofate.png>
-Package pdftex.def Info: images/matrice112nofate.png  used on input line 506.
-(pdftex.def)             Requested size: 483.69687pt x 420.00858pt.
-[11]
-Underfull \hbox (badness 10000) in paragraph at lines 519--520
-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 521--522
-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 523--524
-
- []
-
-<images/PCA2D.png, id=302, 775.89874pt x 271.0125pt>
-File: images/PCA2D.png Graphic file (type png)
-<use images/PCA2D.png>
-Package pdftex.def Info: images/PCA2D.png  used on input line 527.
-(pdftex.def)             Requested size: 435.32422pt x 152.05542pt.
-[12 <./images/matrice112nofate.png>]
-Underfull \hbox (badness 10000) in paragraph at lines 564--565
-
- []
-
-<images/matrice112.png, id=309, 823.1553pt x 714.7503pt>
-File: images/matrice112.png Graphic file (type png)
-<use images/matrice112.png>
-Package pdftex.def Info: images/matrice112.png  used on input line 568.
-(pdftex.def)             Requested size: 483.69687pt x 420.00858pt.
-[13 <./images/PCA2D.png>]
-<images/silfort.png, id=317, 685.56125pt x 286.06876pt>
-File: images/silfort.png Graphic file (type png)
-<use images/silfort.png>
-Package pdftex.def Info: images/silfort.png  used on input line 601.
-(pdftex.def)             Requested size: 435.32422pt x 181.656pt.
- [14 <./images/matrice112.png>]
-<images/silfaible.png, id=325, 723.70375pt x 335.2525pt>
-File: images/silfaible.png Graphic file (type png)
-<use images/silfaible.png>
-Package pdftex.def Info: images/silfaible.png  used on input line 610.
-(pdftex.def)             Requested size: 435.32422pt x 201.6646pt.
-
-Underfull \hbox (badness 10000) in paragraph at lines 615--616
-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 617--618
-
- []
-
-[15 <./images/silfort.png> <./images/silfaible.png>]
-Underfull \hbox (badness 10000) in paragraph at lines 628--629
-
- []
-
-[16]
-Overfull \hbox (10.4628pt too wide) in paragraph at lines 691--693
-[]\T1/cmr/m/n/10 [ADD \T1/cmtt/m/n/10 partie sur l'augmentation du silhouette score de certains groupes de cellules au cours
- []
-
-) [17] (./sections/Conclusion1.tex
-Underfull \hbox (badness 10000) in paragraph at lines 5--6
-
- []
-
-) [18] (./sections/Corps2.tex
-Underfull \hbox (badness 10000) in paragraph at lines 27--28
-
- []
-
-<images/graner.png, id=350, 820.06375pt x 625.33624pt>
-File: images/graner.png Graphic file (type png)
-<use images/graner.png>
-Package pdftex.def Info: images/graner.png  used on input line 58.
-(pdftex.def)             Requested size: 386.95897pt x 295.08173pt.
-[19]
-<images/representation_deformation.png, id=359, 1139.25626pt x 444.66125pt>
-File: images/representation_deformation.png Graphic file (type png)
-<use images/representation_deformation.png>
-Package pdftex.def Info: images/representation_deformation.png  used on input line 95.
-(pdftex.def)             Requested size: 483.69687pt x 188.78516pt.
- [20 <./images/graner.png>]
-
-LaTeX Warning: Citation 'graner2008' on page 21 undefined on input line 114.
-
-File: images/graner.png Graphic file (type png)
-<use images/graner.png>
-Package pdftex.def Info: images/graner.png  used on input line 118.
-(pdftex.def)             Requested size: 386.95897pt x 295.08173pt.
-
-LaTeX Warning: Citation 'graner2008' on page 21 undefined on input line 123.
-
-<images/surface_contact.png, id=374, 576.1525pt x 477.785pt>
-File: images/surface_contact.png Graphic file (type png)
-<use images/surface_contact.png>
-Package pdftex.def Info: images/surface_contact.png  used on input line 130.
-(pdftex.def)             Requested size: 338.58632pt x 280.78986pt.
-[21 <./images/representation_deformation.png>]
-
-LaTeX Warning: Citation 'science' on page 22 undefined on input line 135.
-
-<images/covariance.png, id=384, 926.46124pt x 785.93625pt>
-File: images/covariance.png Graphic file (type png)
-<use images/covariance.png>
-Package pdftex.def Info: images/covariance.png  used on input line 142.
-(pdftex.def)             Requested size: 338.58632pt x 287.23012pt.
-
-Underfull \hbox (badness 10000) in paragraph at lines 147--149
-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 147--149
-
- []
-
-[22 <./images/surface_contact.png> <./images/covariance.png>]
-<images/pondere_graner.png, id=395, 1063.975pt x 347.2975pt>
-File: images/pondere_graner.png Graphic file (type png)
-<use images/pondere_graner.png>
-Package pdftex.def Info: images/pondere_graner.png  used on input line 164.
-(pdftex.def)             Requested size: 483.69687pt x 157.88281pt.
-<images/ellipse_graner.png, id=398, 517.935pt x 475.7775pt>
-File: images/ellipse_graner.png Graphic file (type png)
-<use images/ellipse_graner.png>
-Package pdftex.def Info: images/ellipse_graner.png  used on input line 177.
-(pdftex.def)             Requested size: 338.58632pt x 311.0376pt.
- [23 <./images/pondere_graner.png>]
-<images/ellipse_graner2.png, id=407, 571.13374pt x 439.6425pt>
-File: images/ellipse_graner2.png Graphic file (type png)
-<use images/ellipse_graner2.png>
-Package pdftex.def Info: images/ellipse_graner2.png  used on input line 184.
-(pdftex.def)             Requested size: 338.58632pt x 260.63458pt.
- [24 <./images/ellipse_graner.png> <./images/ellipse_graner2.png>]) [25] (./sections/annexe.tex
-<images/sil64.png, id=422, 629.35126pt x 544.0325pt>
-File: images/sil64.png Graphic file (type png)
-<use images/sil64.png>
-Package pdftex.def Info: images/sil64.png  used on input line 5.
-(pdftex.def)             Requested size: 435.32422pt x 376.30428pt.
-<images/sil76.png, id=423, 819.5418pt x 714.7503pt>
-File: images/sil76.png Graphic file (type png)
-<use images/sil76.png>
-Package pdftex.def Info: images/sil76.png  used on input line 13.
-(pdftex.def)             Requested size: 435.32422pt x 379.65564pt.
- [26 <./images/sil64.png>]
-<images/sil216.png, id=431, 819.5418pt x 714.7503pt>
-File: images/sil216.png Graphic file (type png)
-<use images/sil216.png>
-Package pdftex.def Info: images/sil216.png  used on input line 21.
-(pdftex.def)             Requested size: 435.32422pt x 379.65564pt.
-) [27 <./images/sil76.png>] [28 <./images/sil216.png>] [29] 
-enddocument/afterlastpage: lastpage setting LastPage.
-(./main.aux)
- ***********
-LaTeX2e <2023-11-01> patch level 1
-L3 programming layer <2024-02-20>
- ***********
-
-
-LaTeX Warning: There were multiply-defined labels.
-
-Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: 5B09769340CB3C30C697B756A0C90B79;8998.
-Package logreq Info: Writing requests to 'main.run.xml'.
-\openout1 = `main.run.xml'.
-
- ) 
-Here is how much of TeX's memory you used:
- 35320 strings out of 474116
- 663422 string characters out of 5743682
- 1949187 words of memory out of 5000000
- 57029 multiletter control sequences out of 15000+600000
- 575365 words of font info for 67 fonts, out of 8000000 for 9000
- 1141 hyphenation exceptions out of 8191
- 84i,9n,87p,7009b,1818s stack positions out of 10000i,1000n,20000p,200000b,200000s
-</usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/cm-super/sfbi1200.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/cm-super/sfbx0800.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/cm-super/sfbx1000.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/cm-super/sfbx1200.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/cm-super/sfbx1440.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/cm-super/sfbx2074.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/cm-super/sfcc1000.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/cm-super/sfcc1728.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/cm-super/sfrm0700.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/cm-super/sfrm0800.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/cm-super/sfrm1000.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/cm-super/sfrm1200.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/cm-super/sfrm1440.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/cm-super/sfsl1000.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/cm-super/sfti1000.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/cm-super/sftt1000.pfb>
-Output written on main.pdf (34 pages, 8750400 bytes).
-PDF statistics:
- 585 PDF objects out of 1000 (max. 8388607)
- 445 compressed objects within 5 object streams
- 108 named destinations out of 1000 (max. 500000)
- 384 words of extra memory for PDF output out of 10000 (max. 10000000)
-
+{/usr/local/texlive/2024/texmf-var/fonts/map/pdftex/updmap/pdftex.map}{/usr/local/texlive/2024/texmf-dist/fonts/enc/dvips/cm-super/cm-super-t1.enc} <./logo/logo_um_2022_rouge_RVB-1.png> <./logo/lirmm.p

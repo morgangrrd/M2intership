@@ -5,24 +5,22 @@
 
 \subsection{Introduction et hypothèse de travail}
 
-L'hypothèse centrale de ce travail repose sur l'existence d'une relation directe entre la morphologie des cellules embryonnaires d'ascidies et leur comportement mécanique. Pour vérifier cette hypothèse, nous avons développé une approche basée sur un modèle de déformation inspiré des travaux de Graner et al. (2008). Ce modèle permet de représenter quantitativement la morphologie cellulaire à l'aide d'ellipsoïdes de déformation, indiquant à la fois l'ampleur et la direction des déformations subies par les cellules au cours du développement embryonnaire.\\
-Cette approche présente l'avantage d'être particulièrement adaptée à la représentation tridimensionnelle et s'intègre naturellement à la plateforme de visualisation Morphonet développée par l'équipe, facilitant ainsi l'analyse et l'interprétation des données.
+La question biologique centrale de ce travail est de comprendre comment la morphologie et la topologie des cellules embryonnaires d'ascidies sont liées à leurs propriétés mécaniques et à leur comportement au cours du développement. Plus précisément, nous cherchons à savoir comment la forme des cellules, leur organisation spatiale et leurs interactions avec les voisines influencent les processus morphogénétiques.
+
+Pour répondre à cette question, différentes méthodes de représentation de la morphologie, de la topologie et de la déformation cellulaire seront abordées. Ces méthodes permettent de quantifier et de visualiser la forme et l'organisation des cellules, ainsi que d'estimer les déformations subies au cours du développement. Parmi ces approches, on retrouve notamment la méthode basée sur le modèle de Graner\cite{graner}, mais aussi d'autres méthodes complémentaires qui seront détaillées dans la suite de ce chapitre. Cette diversité d'approches permet d'obtenir une vision plus complète et nuancée des mécanismes morphogénétiques à l'œuvre chez l'ascidie.
 
 
-% Mieux poser la question de ce que l'on recheche ? OK
-% Question; hypothese; méthode; réponse OK ?
 
+\subsection{Méthodes de représentation de la morphologie cellulaire sous forme d'ellipsoïdes}
 
-\subsection{Représentation de la déformation des cellules embryonnaires}
+Dans cette étude, trois méthodes complémentaires ont été utilisées pour représenter la déformation des cellules embryonnaires d'ascidies : la méthode du tenseur de morphologie de Graner (dit de "texture" dans ses travaux), la méthode basée sur la surface de contact avec les voisines, et la méthode de la covariance. Chacune de ces approches tentent de quantifier la morphologie et la déformation cellulaire selon des critères différents.
 
-L'objectif de cette partie est de représenter la déformation des cellules embryonnaires d'ascidies. Pour cela, nous avons utilisé un modèle de déformation basé sur les travaux de Graner.
+% \subsubsection{Principe du modèle de déformation}
 
-\subsubsection{Principe du modèle de déformation}
+% Le modèle de déformation repose sur la représentation des cellules embryonnaires d'ascidies sous forme d'ellipsoïdes. Chaque cellule est caractérisée par un ellipsoïde dont les paramètres géométriques sont ajustés pour correspondre à la forme réelle de la cellule observée. La déformation est ensuite quantifiée en comparant la géométrie initiale de la cellule avec sa géométrie après déformation.\\
+% Cette approche permet de capturer les changements morphologiques complexes qui surviennent durant l'embryogenèse et de les traduire en descripteurs mathématiques exploitables pour l'analyse biomécanique.
 
-Le modèle de déformation repose sur la représentation des cellules embryonnaires d'ascidies sous forme d'ellipsoïdes. Chaque cellule est caractérisée par un ellipsoïde dont les paramètres géométriques sont ajustés pour correspondre à la forme réelle de la cellule observée. La déformation est ensuite quantifiée en comparant la géométrie initiale de la cellule avec sa géométrie après déformation.\\
-Cette approche permet de capturer les changements morphologiques complexes qui surviennent durant l'embryogenèse et de les traduire en descripteurs mathématiques exploitables pour l'analyse biomécanique.
-
-\subsubsection{Construction des tenseurs de morphologie}
+\subsubsection{Construction des tenseurs de morphologies selon Graner}
 
 Le tenseur de morphologie d'une cellule est construit à partir des vecteurs reliant le barycentre de la cellule d'intérêt aux barycentres de ses cellules voisines. Soit $\vec{l}$ le vecteur entre le barycentre de la cellule et le barycentre d'une cellule voisine.\\
 
@@ -50,7 +48,8 @@ Le tenseur de morphologie global $\textbf{M}$ correspond à la moyenne des tense
     \end{pmatrix}
 \end{equation}
 \\
-Le tenseur de morphologie $\textbf{M}$ est un tenseur symétrique d'ordre 2, qui peut être diagonaliser pour obtenir ses valeurs propres et ses vecteurs propres. Les valeurs propres représentent les axes principaux de l'ellipsoïde de morphologie, tandis que les vecteurs propres représentent les directions de ces axes.
+
+Le tenseur de morphologie $\textbf{M}$ est un tenseur symétrique d'ordre 2, qui peut être diagonaliser pour obtenir ses valeurs propres et ses vecteurs propres. Ces valeurs propres et vecteurs propres permettent de représenter géométriquement le tenseur sous la forme d'une ellipsoïde : chaque valeur propre correspond à la longueur d'un axe principal de l'ellipsoïde, et chaque vecteur propre indique la direction de cet axe dans l'espace. Ainsi, la morphologie locale de la cellule peut être visualisée et interprétée directement à travers cet ellipsoïde, offrant une représentation intuitive et synthétique de la forme et de l'orientation de la cellule.
 
 
 \begin{figure}[H]
@@ -69,26 +68,92 @@ L'ellipsoïde de morphologie est défini par les valeurs propres $\lambda_1$, $\
 où $(x_0, y_0, z_0)$ est le barycentre de la cellule, et $\lambda_1$, $\lambda_2$ et $\lambda_3$ sont les valeurs propres du tenseur de morphologie $\textbf{M}$.
 
 
+Il est important de noter que la méthode du tenseur de morphologie décrite ci-dessus est directement inspirée des travaux de Graner~\cite{graner,graner2008}, qui ont principalement été appliqués à l'étude des mousses et de systèmes physiques, et non spécifiquement à des tissus biologiques complexes comme les embryons d'ascidies. 
+
+Cette différence de contexte biologique soulève certaines limites et justifie l'exploration de méthodes complémentaires, mieux adaptées à la spécificité des systèmes vivants étudiés ici. C'est pourquoi, dans la section suivante, nous introduisons d'autres approches permettant de représenter et d'analyser la morphologie cellulaire de façon plus pertinente pour notre modèle biologique.
+
+
+\subsubsection{Construction des tenseurs de morphologies par la surface de contact}
+
+% preciser que ça peut etre tres sensible à la segmentation des cellules
+
+
+% Méthode de l'ellipsoïde de morphologie de Graner~\cite{graner2008}.
+
+% \begin{figure}[H]
+%     \centering
+%     \includegraphics[width=0.8\textwidth]{images/graner.png}
+%     \caption{Schéma du principe de la microscopie light-sheet.~\cite{noauthor_zeiss_nodate}}
+%     \label{fig:light_sheet}
+% \end{figure}
+
+% Cette méthode de représentation par des ellipsoides prennent en compte la morphologie de la cellule, mais également la topologie de la cellule, c'est-à-dire la position des cellules voisines et la morphologie des voisines. Elle est basée sur le modèle de Graner~\cite{graner2008}.
+% % ajouter l'image de la cellule allongée ?
 
 
 
+Cette méthode repose sur le même principe de construction de tenseurs que la méthode de Graner, mais avec une différence majeure dans la définition du vecteur $\vec{l}$. Au lieu de relier le barycentre de la cellule d'intérêt au barycentre de la cellule voisine, le vecteur $\vec{l}$ relie ici le barycentre de la cellule d'intérêt au barycentre de la surface de contact partagée avec la cellule voisine. 
 
-
-
-
-
-
-
-
-
-\subsubsection{Déformation des cellules}
-
-La déformation des cellules est mesurée en comparant l'ellipsoïde de morphologie initial $\textbf{M}_0$ avec l'ellipsoïde de morphologie après déformation $\textbf{M}$. La déformation est quantifiée par le tenseur de déformation $\textbf{U}$, qui est défini comme suit :
+Cette modification permet de mieux prendre en compte la géométrie réelle de l'interface entre deux cellules, en s'affranchissant des biais liés à la position globale du barycentre de la cellule voisine. Le tenseur de morphologie est alors construit à partir de ces nouveaux vecteurs, selon la même formule :
 
 \begin{equation}
-    \mathbf{U} = \frac{1}{2} \left( \log(\mathbf{M}) - \log(\mathbf{M}_0) \right )
+    \textbf{m}_{\text{contact}} = \vec{l}_{\text{contact}} \otimes \vec{l}_{\text{contact}}
 \end{equation}
 
+où $\vec{l}_{\text{contact}}$ est le vecteur reliant le barycentre de la cellule à celui de la surface de contact avec la voisine. La moyenne de ces tenseurs sur toutes les surfaces de contact donne le tenseur global de morphologie basé sur les contacts.
+
+Cette approche affine la représentation de la morphologie cellulaire en intégrant plus précisément l'organisation locale du voisinage, ce qui est particulièrement pertinent dans le contexte des tissus embryonnaires où les interactions de surface jouent un rôle clé. De plus, cette méthode est moins sensible aux variations morphologiques des cellules voisines : elle prend en compte la morphologie de la cellule d'intérêt et sa topologie (via les contacts de voisinage). Contrairement à la première méthode, celle-ci ne prend pas en compte la morphologie des voisines elles-mêmes, qui peut s'avérer très différente selon le type cellulaire.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{images/surface_contact.png}
+    \caption{Schéma du principe de la microscopie light-sheet.~\cite{noauthor_zeiss_nodate}}
+    \label{fig:light_sheet}
+\end{figure}
+
+
+
+Cette méthode basée sur la surface de contact des cellules voisines permet de représenter la morphologie des cellules en prenant en compte la topologie des cellules voisines. Cette méthode a été choisie pour représenter l'organisation du voisinage des cellules embryonnaires d'ascidies. Le papier de Science~\cite{science} a mis en avant l'importance des contacts cellulaires dans les échanges inter-cellulaires.
+% a formuler
+
+
+\subsubsection{Construction des tenseurs de morphologies par la covariance}
+
+La méthode de la covariance reprend le même principe général que les représentations précédentes par tenseur, mais au lieu de s'appuyer sur les vecteurs reliant la cellule à ses voisines ou à leurs surfaces de contact, elle utilise la matrice de covariance des coordonnées des points constituant la cellule elle-même (par exemple, les voxels ou les sommets du maillage de la cellule). 
+
+La matrice de covariance décrit la dispersion spatiale des points autour du barycentre de la cellule. Elle est définie comme :
+
+\begin{equation}
+    \mathbf{C} = \langle (\vec{r} - \vec{r}_0) \otimes (\vec{r} - \vec{r}_0) \rangle
+\end{equation}
+
+où $\vec{r}$ représente la position d'un point de la cellule et $\vec{r}_0$ le barycentre de la cellule. Comme pour les autres méthodes, la diagonalisation de la matrice de covariance permet d'obtenir les axes principaux et les dimensions de l'ellipsoïde qui représente la morphologie de la cellule.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{images/covariance.png}
+    \caption{Schéma du principe de la microscopie light-sheet.~\cite{noauthor_zeiss_nodate}}
+    \label{fig:light_sheet}
+\end{figure}
+
+Cette approche se concentre uniquement sur la forme intrinsèque de la cellule, sans intégrer la topologie du voisinage. Elle fournit ainsi une description purement morphologique, indépendante des interactions avec les cellules voisines.\\
+
+Les trois méthodes de représentation par ellipsoïdes de morphologie présentées — le tenseur de morphologie selon Graner, la méthode basée sur la surface de contact, et la méthode de la covariance — offrent chacune une perspective unique sur la morphologie cellulaire.
+
+\begin{itemize}
+    \item \textbf{La méthode Graner} intègre à la fois la forme de la cellule d'intérêt et la topologie de son voisinage, en tenant compte de la position des barycentres des cellules voisines. Elle met en avant l'influence du contexte tissulaire sur la morphologie cellulaire.
+    \item \textbf{La méthode basée sur la surface de contact} affine cette approche en se concentrant sur la géométrie réelle des interfaces entre cellules, ce qui permet de mieux représenter les interactions locales et d'atténuer l'influence des variations morphologiques des voisines.
+    \item \textbf{La méthode de la covariance} se focalise exclusivement sur la forme intrinsèque de la cellule, indépendamment de son environnement, offrant ainsi une description purement morphologique.
+\end{itemize}
+
+Ainsi, au-delà de la simple représentation de la morphologie cellulaire, ces différentes méthodes de construction d’ellipsoïdes permettent également de quantifier et de visualiser la déformation des cellules au cours du temps. En comparant les tenseurs de morphologie obtenus à différents stades du développement, il devient possible de mesurer précisément les changements de forme et d’orientation des cellules, et donc d’accéder à une description dynamique de la déformation cellulaire. 
+
+
+\subsection{Méthode de représentation de la déformation cellulaire}
+
+Cette méthode de représentation de la déformation cellulaire par comparaison des tenseurs de morphologie à différents temps est directement inspirée des travaux de Graner~\cite{graner,graner2008} mentionnés précédemment. Elle permet de quantifier la déformation en s'appuyant sur la structure tensorielle de la morphologie cellulaire, offrant ainsi une approche mathématique robuste pour l'analyse des changements de forme au cours du développement.
+
+La déformation des cellules est mesurée en comparant l'ellipsoïde de morphologie initial $\textbf{M}_0$ d'une cellule à $t$ avec l'ellipsoïde de morphologie $\textbf{M}$ à $t + \delta t$.
 
 \begin{figure}[H]
     \centering
@@ -97,6 +162,19 @@ La déformation des cellules est mesurée en comparant l'ellipsoïde de morpholo
     \label{fig:light_sheet}
 \end{figure}
 
+La déformation est quantifiée par le tenseur de déformation $\textbf{U}$, qui est défini comme suit :
+
+\begin{equation}
+    \mathbf{U} = \frac{1}{2} \left( \log(\mathbf{M}) - \log(\mathbf{M}_0) \right )
+\end{equation}
+
+Ce tenseur de déformation $\mathbf{U}$ peut également être représenté sous la forme d’un ellipsoïde 3D, à l’instar des tenseurs de morphologie précédemment décrits. En effet, la diagonalisation du tenseur $\mathbf{U}$ fournit ses valeurs propres et ses vecteurs propres, qui définissent respectivement la longueur et la direction des axes principaux de l’ellipsoïde de déformation.
+
+Cependant, une différence fondamentale apparaît ici : puisque le tenseur $\mathbf{U}$ quantifie la déformation par rapport à un état de référence, ses valeurs propres peuvent être aussi bien positives que négatives. Une valeur propre positive indique une élongation (allongement) selon la direction correspondante, tandis qu’une valeur propre négative traduit une compression (raccourcissement) sur cet axe. Cette distinction est essentielle pour l’interprétation mécanique de la déformation cellulaire.
+
+Néanmoins, cette propriété pose un problème pour la représentation 3D : il n’est pas possible de représenter géométriquement un axe d’ellipsoïde de longueur négative. Pour contourner cette difficulté, il a été décidé de prendre la valeur absolue des valeurs propres lors de la construction de l’ellipsoïde de déformation pour la visualisation 3D. Ainsi, l’ellipsoïde obtenu représente la magnitude de la déformation, sans indiquer explicitement s’il s’agit d’une élongation ou d’une compression.\\
+
+En résumé, la représentation 3D de l’ellipsoïde de déformation permet de visualiser l’intensité et l’orientation des déformations cellulaires, mais ne distingue pas graphiquement entre élongation et compression. Cette convention doit être gardée à l’esprit lors de l’interprétation des résultats, et l’analyse quantitative des valeurs propres du tenseur $\mathbf{U}$ reste nécessaire pour différencier précisément les deux types de déformation.
 
 
 % \begin{figure}[H]
@@ -106,85 +184,53 @@ La déformation des cellules est mesurée en comparant l'ellipsoïde de morpholo
 %     \label{fig:light_sheet}
 % \end{figure}
 
-\subsubsection{Autres méthodes de représnetation d'éllipses de morphologie}
 
-% preciser que ça peut etre tres sensible à la segmentation des cellules
-
-
-Méthode de l'ellipsoïde de morphologie de Graner~\cite{graner2008}.
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.8\textwidth]{images/graner.png}
-    \caption{Schéma du principe de la microscopie light-sheet.~\cite{noauthor_zeiss_nodate}}
-    \label{fig:light_sheet}
-\end{figure}
-
-Cette méthode de représentation par des ellipsoides prennent en compte la morphologie de la cellule, mais également la topologie de la cellule, c'est-à-dire la position des cellules voisines et la morphologie des voisines. Elle est basée sur le modèle de Graner~\cite{graner2008}.
-% ajouter l'image de la cellule allongée ?
-
-Méthode de l'ellipsoïde de morphologie surface de contact.
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.7\textwidth]{images/surface_contact.png}
-    \caption{Schéma du principe de la microscopie light-sheet.~\cite{noauthor_zeiss_nodate}}
-    \label{fig:light_sheet}
-\end{figure}
-
-Cette méthode basée sur la surface de contact des cellules voisines permet de repésenter la morphologie des cellules en prenant en compte la topologie des cellules voisines. Cette méthode à été choisie pour represneter l'orgagnisation du voisinage des cellules embryonnaires d'ascidies. Le papier de Science~\cite{science} a mit en avant l'importance de des contacts cellulaire dans les echanges inter-cellulaire.
-% a formuler
-
-Méthode de l'ellipsoïde de morphologie covariance.
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.7\textwidth]{images/covariance.png}
-    \caption{Schéma du principe de la microscopie light-sheet.~\cite{noauthor_zeiss_nodate}}
-    \label{fig:light_sheet}
-\end{figure}
-
-Cette méthode est basée uniquement sur la morphologie de la cellule, sans prendre en compte la topologie des cellules voisines.\\
-\\
-
-Les trois méthodes de représentation par des ellipsoides de morphologie sont complémentaires et permettent de représenter la morphologie des cellules embryonnaires d'ascidies de manière précise en prenant en compte ou non l'organisation du voisinage.
-
-Chaque méthode a ses avantages et ses inconvénients, et le choix de la méthode dépend de l'objectif de l'analyse. La méthode de Graner à été modifiée pour être plus adaptée à l'analyse des cellules embryonnaires d'ascidies, c'est pourquoi chaque vecteurs \texttt{cellule d'intéret - cellule voisine} est pondéré par la surface de contact entre la cellule d'intérêt et la cellule voisine. Cette pondération permet de prendre en compte l'importance relative de chaque cellule voisine dans l'analyse de la morphologie de la cellule d'intérêt.
 
 
 \subsection{Pondération et représentation 3D des ellipsoïdes de morphologie}
 
-La représentation 3D des ellipsoïdes de morphologie est réalisée en utilisant la pondération des vecteurs entre les barycentres des cellules d'intérêt et des cellules voisines en fonction de leurs surfaces de contact. Cette pondération permet de donner plus d'importance aux cellules voisines qui ont une surface de contact plus importante avec la cellule d'intérêt. %preciser que c'est une adaptation de Graner au cas biologique car ≠ des mousses. 
+Dans l'application du modèle de Graner aux tissus embryonnaires d'ascidies, un problème majeur apparaît : la représentation morphologique basée uniquement sur les vecteurs reliant le barycentre de la cellule d'intérêt à ceux de ses voisines peut être fortement influencée par des variations mineures dans la topologie locale. Par exemple, l'apparition ou la disparition de contacts de faible surface entre cellules peut modifier significativement le tenseur global, rendant l'analyse morphologique sensible aux réarrangements du voisinage, même s'ils sont peu pertinents biologiquement.\\
 
+Pour remédier à cette sensibilité, nous avons introduit une pondération des vecteurs reliant la cellule d'intérêt à ses voisines en fonction de la surface de contact partagée. Cette adaptation du modèle de Graner au contexte des tissus embryonnaires d'ascidies permet de donner plus de poids aux interactions les plus étendues, reflétant ainsi l'importance relative de chaque cellule voisine dans la morphologie de la cellule d'intérêt. Grâce à cette pondération, la représentation morphologique devient plus robuste face aux dynamiques cellulaires du développement embryonnaire, car les variations mineures dans la topologie locale ont un impact réduit sur le tenseur global.\\
 
-De plus, la représentation 3D des ellipsoïdes de morphologie permet de visualiser la déformation des cellules embryonnaires d'ascidies dans l'espace et d'avoir une idée de l'orientation de cette déformation. Cette représentation est particulièrement utile pour analyser les variations de morphologie des cellules au cours du développement embryonnaire.
+La figure suivante illustre la représentation tridimensionnelle, réalisée dans Morphonet, des ellipsoïdes de morphologie obtenus selon la méthode de Graner.
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=1\textwidth]{images/pondere_graner.png}
-    \caption{Représentation des ellipsoides de morphologique selon Graner [A], avec pondération [B].~\cite{noauthor_zeiss_nodate}}
-    \label{fig:light_sheet}
-\end{figure}
-
-
-
-
-
-
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.7\textwidth]{images/ellipse_graner.png}
-    \caption{Schéma du principe de la microscopie light-sheet.~\cite{noauthor_zeiss_nodate}}
+    \caption{Représentation des ellipsoides de morphologique selon Graner [A], avec pondération [B] (vue postérieure).}
     \label{fig:light_sheet}
 \end{figure}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.7\textwidth]{images/ellipse_graner2.png}
-    \caption{Schéma du principe de la microscopie light-sheet.~\cite{noauthor_zeiss_nodate}}
+    \includegraphics[width=0.5\textwidth]{images/ellipse_graner.png}
+    \caption{Représentation 3D des ellipsoïdes de morphologie selon Graner mis en transparence avec les cellules de l'embryon pm8 au stade 112 cellules.}
     \label{fig:light_sheet}
 \end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{images/U_pond.png}
+    \caption{Représentation 3D des ellipsoïdes de déformation selon Graner mis en transparence avec les cellules de l'embryon pm8 au stade 112 cellules.}
+    \label{fig:light_sheet}
+\end{figure}
+
+
+
+La représentation 3D des ellipsoïdes de morphologie offre un avantage majeur : elle permet de visualiser non seulement l'intensité mais aussi la direction des déformations cellulaires, grâce à l'orientation des axes principaux définis par les vecteurs propres du tenseur. L'intégration de ces ellipsoïdes dans Morphonet s'avère particulièrement précieuse, car elle facilite l'exploration interactive et intuitive des dynamiques morphologiques au sein de l'embryon. Cette visualisation tridimensionnelle rend plus accessible la compréhension des processus de déformation et d'organisation cellulaire, en mettant en évidence les directions privilégiées de croissance ou de compression, et en aidant à interpréter les mécanismes morphogénétiques sous-jacents.\\
+
+Dans la suite de ce travail, l’accent sera mis sur l’analyse quantitative et dynamique de la déformation cellulaire. Nous nous intéresserons plus particulièrement à la manière dont les tenseurs de morphologie évoluent au cours du temps, afin de caractériser précisément les dynamiques de déformation des cellules embryonnaires. Cette approche permettra de dépasser les limites de la simple représentation 3D, en offrant une compréhension plus fine et quantitative des processus morphogénétiques.
+
+
+\subsection{Analyse quantitative des déformations cellulaires}
+
+
+
+
+
+
+
 
 
 \subsection{Pression intracellulaire}
